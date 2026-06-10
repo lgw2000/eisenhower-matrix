@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 /// 위젯·인텐트에서 쓰는 불변 표시용 항목.
 public struct TodoSnapshot: Identifiable, Hashable, Sendable {
@@ -48,5 +49,13 @@ public struct MatrixSnapshot: Sendable {
             TodoItem(title: "회의 일정 조율", quadrant: .q3),
             TodoItem(title: "SNS 둘러보기", quadrant: .q4)
         ])
+    }
+
+    /// App Group 컨테이너에서 직접 읽는다 (위젯 TimelineProvider용, 어떤 스레드에서든 호출 가능).
+    public static func load() -> MatrixSnapshot {
+        guard let container = try? TodoStore.makeContainer() else { return .empty }
+        let context = ModelContext(container)
+        let items = (try? context.fetch(FetchDescriptor<TodoItem>())) ?? []
+        return MatrixSnapshot(items: items)
     }
 }
