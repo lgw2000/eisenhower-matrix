@@ -1,0 +1,485 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0EE4EDC3D7A586588BB2803E /* EisenhowerMatrixApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95D8C40D90AC7823E94350D2 /* EisenhowerMatrixApp.swift */; };
+		2DD7204ADD5252E32C9BD14B /* MatrixCore in Frameworks */ = {isa = PBXBuildFile; productRef = E8CC40FAF02C0A1F7E59C097 /* MatrixCore */; };
+		4E232A102F39D5A3F26FB3B2 /* MatrixWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446A1BAA8272404260E889D1 /* MatrixWidgetBundle.swift */; };
+		AE7B3D3F508FABCACE17A995 /* MatrixWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 96B5F1D16AF049116EE3BB68 /* MatrixWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DA3A0C1DB6CA597E02B70EBE /* MatrixCore in Frameworks */ = {isa = PBXBuildFile; productRef = 953C1D62414DA39C8E0179A2 /* MatrixCore */; };
+		F4ACAC5E11E99C655B87D5D1 /* MatrixView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCA5674E8F923774F1876A8 /* MatrixView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		89090C918B4510AC19FE0C27 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BBB8B7C41833E9EE884DC6EE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B9E92A449D9120D7A9BB9FA0;
+			remoteInfo = MatrixWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		992D8E33E37189E76EA98D65 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AE7B3D3F508FABCACE17A995 /* MatrixWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0DD104BA80A2B223025F1741 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0DFBA66AC3C3261FF1343429 /* EisenhowerMatrix.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EisenhowerMatrix.entitlements; sourceTree = "<group>"; };
+		3DCA5674E8F923774F1876A8 /* MatrixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatrixView.swift; sourceTree = "<group>"; };
+		446A1BAA8272404260E889D1 /* MatrixWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatrixWidgetBundle.swift; sourceTree = "<group>"; };
+		5C12010511C4FD4474C472DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		95D8C40D90AC7823E94350D2 /* EisenhowerMatrixApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EisenhowerMatrixApp.swift; sourceTree = "<group>"; };
+		96B5F1D16AF049116EE3BB68 /* MatrixWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MatrixWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A96F866955AF8791CA212565 /* MatrixWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatrixWidget.entitlements; sourceTree = "<group>"; };
+		D02EE8AEF3DB767CD337849A /* EisenhowerMatrix.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EisenhowerMatrix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E573BA7C83A483BC57CB3344 /* MatrixCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MatrixCore; path = MatrixCore; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		330122BBB30037CC68D93190 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA3A0C1DB6CA597E02B70EBE /* MatrixCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB607B6095A6D2C1EC7CBF0A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2DD7204ADD5252E32C9BD14B /* MatrixCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04A945EA184ADC563A4EAA3D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				E573BA7C83A483BC57CB3344 /* MatrixCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		11B4A8CFF5DEE27C06C08B3B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D02EE8AEF3DB767CD337849A /* EisenhowerMatrix.app */,
+				96B5F1D16AF049116EE3BB68 /* MatrixWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3ACB92599BC20F387D211957 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				5C12010511C4FD4474C472DC /* Info.plist */,
+				A96F866955AF8791CA212565 /* MatrixWidget.entitlements */,
+				446A1BAA8272404260E889D1 /* MatrixWidgetBundle.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		4B5845B9E23CA5F303E9913B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3DCA5674E8F923774F1876A8 /* MatrixView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DE0B39AA141500EBAB75898D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0DFBA66AC3C3261FF1343429 /* EisenhowerMatrix.entitlements */,
+				95D8C40D90AC7823E94350D2 /* EisenhowerMatrixApp.swift */,
+				0DD104BA80A2B223025F1741 /* Info.plist */,
+				4B5845B9E23CA5F303E9913B /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E6605A722361A1F242C23D32 = {
+			isa = PBXGroup;
+			children = (
+				DE0B39AA141500EBAB75898D /* App */,
+				04A945EA184ADC563A4EAA3D /* Packages */,
+				3ACB92599BC20F387D211957 /* Widget */,
+				11B4A8CFF5DEE27C06C08B3B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6B13608D5E64B6DE45C97E47 /* EisenhowerMatrix */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B4BF12C21C4656860897972 /* Build configuration list for PBXNativeTarget "EisenhowerMatrix" */;
+			buildPhases = (
+				DA84A504F836DE19F51B6ADE /* Sources */,
+				330122BBB30037CC68D93190 /* Frameworks */,
+				992D8E33E37189E76EA98D65 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				86122147D3614C530819C8F9 /* PBXTargetDependency */,
+			);
+			name = EisenhowerMatrix;
+			packageProductDependencies = (
+				953C1D62414DA39C8E0179A2 /* MatrixCore */,
+			);
+			productName = EisenhowerMatrix;
+			productReference = D02EE8AEF3DB767CD337849A /* EisenhowerMatrix.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B9E92A449D9120D7A9BB9FA0 /* MatrixWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D7C8B8E977EAD03ED8840EA9 /* Build configuration list for PBXNativeTarget "MatrixWidget" */;
+			buildPhases = (
+				49E45D3A01B511DD27507EE3 /* Sources */,
+				AB607B6095A6D2C1EC7CBF0A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MatrixWidget;
+			packageProductDependencies = (
+				E8CC40FAF02C0A1F7E59C097 /* MatrixCore */,
+			);
+			productName = MatrixWidget;
+			productReference = 96B5F1D16AF049116EE3BB68 /* MatrixWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BBB8B7C41833E9EE884DC6EE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					6B13608D5E64B6DE45C97E47 = {
+						ProvisioningStyle = Automatic;
+					};
+					B9E92A449D9120D7A9BB9FA0 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8393D5E9385C4291A1C1C9B6 /* Build configuration list for PBXProject "EisenhowerMatrix" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E6605A722361A1F242C23D32;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8341C33D561B11225E2593B6 /* XCLocalSwiftPackageReference "MatrixCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 11B4A8CFF5DEE27C06C08B3B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6B13608D5E64B6DE45C97E47 /* EisenhowerMatrix */,
+				B9E92A449D9120D7A9BB9FA0 /* MatrixWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		49E45D3A01B511DD27507EE3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E232A102F39D5A3F26FB3B2 /* MatrixWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA84A504F836DE19F51B6ADE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0EE4EDC3D7A586588BB2803E /* EisenhowerMatrixApp.swift in Sources */,
+				F4ACAC5E11E99C655B87D5D1 /* MatrixView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		86122147D3614C530819C8F9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B9E92A449D9120D7A9BB9FA0 /* MatrixWidget */;
+			targetProxy = 89090C918B4510AC19FE0C27 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3A5FF1AC4D19033B951E07F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/EisenhowerMatrix.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gunwoo.eisenhower;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7F88359E247210B1B4169F0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/MatrixWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gunwoo.eisenhower.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		94DCF65A9E181831415968E5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/MatrixWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gunwoo.eisenhower.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A2D384AA9BA023E4EA3FE0F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B457F0E759B750B7B0C18BBE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/EisenhowerMatrix.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gunwoo.eisenhower;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B91833D52F7BFD92D8331028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7B4BF12C21C4656860897972 /* Build configuration list for PBXNativeTarget "EisenhowerMatrix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3A5FF1AC4D19033B951E07F9 /* Debug */,
+				B457F0E759B750B7B0C18BBE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8393D5E9385C4291A1C1C9B6 /* Build configuration list for PBXProject "EisenhowerMatrix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B91833D52F7BFD92D8331028 /* Debug */,
+				A2D384AA9BA023E4EA3FE0F2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D7C8B8E977EAD03ED8840EA9 /* Build configuration list for PBXNativeTarget "MatrixWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7F88359E247210B1B4169F0D /* Debug */,
+				94DCF65A9E181831415968E5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		8341C33D561B11225E2593B6 /* XCLocalSwiftPackageReference "MatrixCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = MatrixCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		953C1D62414DA39C8E0179A2 /* MatrixCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MatrixCore;
+		};
+		E8CC40FAF02C0A1F7E59C097 /* MatrixCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MatrixCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = BBB8B7C41833E9EE884DC6EE /* Project object */;
+}

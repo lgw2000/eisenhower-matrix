@@ -1,0 +1,65 @@
+name: EisenhowerMatrix
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  MatrixCore:
+    path: MatrixCore
+targets:
+  EisenhowerMatrix:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: MatrixCore
+      - target: MatrixWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gunwoo.eisenhower
+    entitlements:
+      path: App/EisenhowerMatrix.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.gunwoo.eisenhower
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 아이젠하워 매트릭스
+        CFBundleShortVersionString: "1.0"
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true   # 원격 Ollama가 보통 평문 HTTP라 허용
+        NSLocalNetworkUsageDescription: 로컬 네트워크의 Ollama 서버에 연결하기 위해 사용합니다.
+  MatrixWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget]
+    dependencies:
+      - package: MatrixCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gunwoo.eisenhower.widget
+    entitlements:
+      path: Widget/MatrixWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.gunwoo.eisenhower
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: 매트릭스 위젯
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+schemes:
+  EisenhowerMatrix:
+    build:
+      targets:
+        EisenhowerMatrix: all
+    run:
+      config: Debug
