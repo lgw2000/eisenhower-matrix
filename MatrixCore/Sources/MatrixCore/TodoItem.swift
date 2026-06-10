@@ -1,0 +1,44 @@
+import Foundation
+import SwiftData
+
+@Model
+public final class TodoItem {
+    public var id: UUID
+    public var title: String
+    public var quadrantRaw: Int
+    public var isDone: Bool
+    public var completedAt: Date?
+    public var note: String
+    public var dueDate: Date?
+    public var reminderDate: Date?
+    public var tags: [String]
+    public var createdAt: Date
+    public var llmReason: String?
+
+    /// 손상된 rawValue는 Q2(계획)로 안전하게 매핑한다.
+    public var quadrant: Quadrant {
+        get { Quadrant(rawValue: quadrantRaw) ?? .q2 }
+        set { quadrantRaw = newValue.rawValue }
+    }
+
+    public init(title: String,
+                quadrant: Quadrant,
+                note: String = "",
+                dueDate: Date? = nil,
+                reminderDate: Date? = nil,
+                tags: [String] = [],
+                llmReason: String? = nil,
+                createdAt: Date = .now) {
+        self.id = UUID()
+        self.title = title
+        self.quadrantRaw = quadrant.rawValue
+        self.isDone = false
+        self.completedAt = nil
+        self.note = note
+        self.dueDate = dueDate
+        self.reminderDate = reminderDate
+        self.tags = tags
+        self.createdAt = createdAt
+        self.llmReason = llmReason
+    }
+}
