@@ -22,8 +22,12 @@ public final class TodoStore {
         let config: ModelConfiguration
         if inMemory {
             config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
-        } else {
+        } else if FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id) != nil {
+            // App Group 권한이 있을 때만 shared container 사용
             config = ModelConfiguration(schema: schema, groupContainer: .identifier(AppGroup.id))
+        } else {
+            // 시뮬레이터 비서명 환경 등 App Group 접근 불가 시 기본 경로 사용
+            config = ModelConfiguration(schema: schema)
         }
         return try ModelContainer(for: schema, configurations: [config])
     }
