@@ -1024,6 +1024,8 @@ public enum ClassifierPrompt {
 
     public static func user(title: String, note: String, dueDate: Date?, now: Date = .now) -> String {
         let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd"
         var lines = ["오늘 날짜: \(formatter.string(from: now))", "할 일 제목: \(title)"]
         if !note.isEmpty {
@@ -1068,7 +1070,7 @@ public enum OllamaError: LocalizedError, Equatable {
     }
 }
 
-public struct OllamaClient {
+public struct OllamaClient: Sendable {
     public let baseURL: String
     public let model: String
     public let timeout: TimeInterval
@@ -1148,7 +1150,11 @@ public struct OllamaClient {
 
     private func endpoint(_ path: String) throws -> URL {
         let trimmed = baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard var url = URL(string: trimmed), url.scheme != nil else { throw OllamaError.invalidURL }
+        guard var url = URL(string: trimmed),
+              let scheme = url.scheme?.lowercased(),
+              ["http", "https"].contains(scheme) else {
+            throw OllamaError.invalidURL
+        }
         url.append(path: path)
         return url
     }
