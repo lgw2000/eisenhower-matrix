@@ -1,6 +1,6 @@
 import Foundation
 
-public struct OllamaClient {
+public struct OllamaClient: Sendable {
     public let baseURL: String
     public let model: String
     public let timeout: TimeInterval
@@ -80,7 +80,11 @@ public struct OllamaClient {
 
     private func endpoint(_ path: String) throws -> URL {
         let trimmed = baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard var url = URL(string: trimmed), url.scheme != nil else { throw OllamaError.invalidURL }
+        guard var url = URL(string: trimmed),
+              let scheme = url.scheme?.lowercased(),
+              ["http", "https"].contains(scheme) else {
+            throw OllamaError.invalidURL
+        }
         url.append(path: path)
         return url
     }

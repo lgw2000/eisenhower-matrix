@@ -64,6 +64,33 @@ struct OllamaClientTests {
         }
     }
 
+    @Test func classifyRejectsSchemelessHostPort() async {
+        let client = OllamaClient(baseURL: "localhost:11434", model: "m", session: MockURLProtocol.makeSession())
+        await #expect(throws: OllamaError.invalidURL) {
+            _ = try await client.classify(title: "x", note: "", dueDate: nil)
+        }
+    }
+
+    @Test func classifySendsCorrectRequestBody() async throws {
+        MockURLProtocol.handler = { request in
+            let body = try JSONSerialization.jsonObject(with: MockURLProtocol.bodyData(of: request)) as? [String: Any]
+            #expect(body?["model"] as? String == "llama3.1")
+            #expect(body?["stream"] as? Bool == false)
+            let format = body?["format"] as? [String: Any]
+            let properties = format?["properties"] as? [String: Any]
+            let quadrant = properties?["quadrant"] as? [String: Any]
+            #expect(quadrant?["enum"] as? [Int] == [1, 2, 3, 4])
+            #expect((format?["required"] as? [String])?.sorted() == ["quadrant", "reason"])
+            let messages = body?["messages"] as? [[String: Any]]
+            #expect(messages?.count == 2)
+            #expect(messages?.first?["role"] as? String == "system")
+            #expect(messages?.last?["role"] as? String == "user")
+            return (MockURLProtocol.response(for: request),
+                    try! JSONSerialization.data(withJSONObject: ["message": ["role": "assistant", "content": #"{"quadrant": 2, "reason": "ok"}"#]]))
+        }
+        _ = try await makeClient().classify(title: "보고서", note: "", dueDate: nil)
+    }
+
     @Test func listModels() async throws {
         MockURLProtocol.handler = { request in
             #expect(request.url?.path == "/api/tags")

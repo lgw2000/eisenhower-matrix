@@ -12,6 +12,8 @@ public enum ClassifierPrompt {
 
     public static func user(title: String, note: String, dueDate: Date?, now: Date = .now) -> String {
         let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd"
         var lines = ["오늘 날짜: \(formatter.string(from: now))", "할 일 제목: \(title)"]
         if !note.isEmpty {
