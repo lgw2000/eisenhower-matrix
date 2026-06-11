@@ -80,10 +80,14 @@ struct MediumMatrixView: View {
                 if let first = snapshot.top(for: q).first {
                     HStack(spacing: 3) {
                         Button(intent: ToggleTodoIntent(id: first.id)) {
-                            Image(systemName: "circle").font(.caption2)
+                            Image(systemName: "circle")
+                                .font(.caption2)
+                                .frame(width: 24, height: 24)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .foregroundStyle(q.tint)
+                        .accessibilityLabel("완료: \(first.title)")
                         Text(first.title).font(.caption2).lineLimit(1)
                     }
                 }
@@ -122,10 +126,14 @@ struct LargeMatrixView: View {
             ForEach(snapshot.top(for: q)) { item in
                 HStack(spacing: 4) {
                     Button(intent: ToggleTodoIntent(id: item.id)) {
-                        Image(systemName: "circle").font(.caption2)
+                        Image(systemName: "circle")
+                            .font(.caption2)
+                            .frame(width: 24, height: 24)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .foregroundStyle(q.tint)
+                    .accessibilityLabel("완료: \(item.title)")
                     Text(item.title).font(.caption2).lineLimit(1)
                 }
             }

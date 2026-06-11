@@ -6,6 +6,7 @@ import UserNotifications
 struct ToggleTodoIntent: AppIntent {
     static let title: LocalizedStringResource = "할 일 완료 전환"
     static let description = IntentDescription("매트릭스의 할 일 완료 상태를 전환합니다.")
+    static var isDiscoverable: Bool { false }
 
     @Parameter(title: "할 일 ID")
     var todoID: String
