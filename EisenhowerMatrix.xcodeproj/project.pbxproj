@@ -18,8 +18,12 @@
 		71797E628FCD3874339DC55B /* QuadrantCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CA8952FA3DA5D39138E490 /* QuadrantCardView.swift */; };
 		AE7B3D3F508FABCACE17A995 /* MatrixWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 96B5F1D16AF049116EE3BB68 /* MatrixWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C16D52E46B216EB3AC0A96F7 /* QuadrantDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D875A34042780805D3B5A9 /* QuadrantDetailView.swift */; };
+		C4E4AC12BC37FFB02DD6FDE4 /* AddTodoIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 911DBEEC7CF27D6279101DB0 /* AddTodoIntent.swift */; };
 		DA3A0C1DB6CA597E02B70EBE /* MatrixCore in Frameworks */ = {isa = PBXBuildFile; productRef = 953C1D62414DA39C8E0179A2 /* MatrixCore */; };
+		E048D86A523676428D037E6E /* QuadrantAppEnum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7E2E76354D217E6EA6B04C /* QuadrantAppEnum.swift */; };
+		ECA9B9C6E76E158BBAC34404 /* GetTodosIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 918B469A36D89F53639AE9C5 /* GetTodosIntent.swift */; };
 		F4ACAC5E11E99C655B87D5D1 /* MatrixView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCA5674E8F923774F1876A8 /* MatrixView.swift */; };
+		F74370BEC08BD44464715816 /* MatrixShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E54960119C002B2E3B8845D /* MatrixShortcuts.swift */; };
 		FDD42592DDF765044487ABD7 /* MatrixWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C18A95C5F725B31D5C4BBF2 /* MatrixWidgetViews.swift */; };
 /* End PBXBuildFile section */
 
@@ -48,6 +52,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0D7E2E76354D217E6EA6B04C /* QuadrantAppEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadrantAppEnum.swift; sourceTree = "<group>"; };
 		0DD104BA80A2B223025F1741 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0DFBA66AC3C3261FF1343429 /* EisenhowerMatrix.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EisenhowerMatrix.entitlements; sourceTree = "<group>"; };
 		3DCA5674E8F923774F1876A8 /* MatrixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatrixView.swift; sourceTree = "<group>"; };
@@ -58,6 +63,9 @@
 		5C18A95C5F725B31D5C4BBF2 /* MatrixWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatrixWidgetViews.swift; sourceTree = "<group>"; };
 		7BDCC235558AD0987156F0A6 /* ToggleTodoIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleTodoIntent.swift; sourceTree = "<group>"; };
 		83CA8952FA3DA5D39138E490 /* QuadrantCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadrantCardView.swift; sourceTree = "<group>"; };
+		8E54960119C002B2E3B8845D /* MatrixShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatrixShortcuts.swift; sourceTree = "<group>"; };
+		911DBEEC7CF27D6279101DB0 /* AddTodoIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTodoIntent.swift; sourceTree = "<group>"; };
+		918B469A36D89F53639AE9C5 /* GetTodosIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetTodosIntent.swift; sourceTree = "<group>"; };
 		95D8C40D90AC7823E94350D2 /* EisenhowerMatrixApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EisenhowerMatrixApp.swift; sourceTree = "<group>"; };
 		96B5F1D16AF049116EE3BB68 /* MatrixWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MatrixWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A96F866955AF8791CA212565 /* MatrixWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatrixWidget.entitlements; sourceTree = "<group>"; };
@@ -130,6 +138,17 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		76C2F31967D8E9F4480E2660 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				911DBEEC7CF27D6279101DB0 /* AddTodoIntent.swift */,
+				918B469A36D89F53639AE9C5 /* GetTodosIntent.swift */,
+				8E54960119C002B2E3B8845D /* MatrixShortcuts.swift */,
+				0D7E2E76354D217E6EA6B04C /* QuadrantAppEnum.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
 		DE0B39AA141500EBAB75898D /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -137,6 +156,7 @@
 				95D8C40D90AC7823E94350D2 /* EisenhowerMatrixApp.swift */,
 				0DD104BA80A2B223025F1741 /* Info.plist */,
 				43DE2FA2384188B08E89284E /* NotificationScheduler.swift */,
+				76C2F31967D8E9F4480E2660 /* Intents */,
 				4B5845B9E23CA5F303E9913B /* Views */,
 			);
 			path = App;
@@ -251,9 +271,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4E4AC12BC37FFB02DD6FDE4 /* AddTodoIntent.swift in Sources */,
 				0EE4EDC3D7A586588BB2803E /* EisenhowerMatrixApp.swift in Sources */,
+				ECA9B9C6E76E158BBAC34404 /* GetTodosIntent.swift in Sources */,
+				F74370BEC08BD44464715816 /* MatrixShortcuts.swift in Sources */,
 				F4ACAC5E11E99C655B87D5D1 /* MatrixView.swift in Sources */,
 				05F6E26C125204E3BC14895A /* NotificationScheduler.swift in Sources */,
+				E048D86A523676428D037E6E /* QuadrantAppEnum.swift in Sources */,
 				71797E628FCD3874339DC55B /* QuadrantCardView.swift in Sources */,
 				C16D52E46B216EB3AC0A96F7 /* QuadrantDetailView.swift in Sources */,
 				48A138DD474FB7553036C71D /* SettingsView.swift in Sources */,
