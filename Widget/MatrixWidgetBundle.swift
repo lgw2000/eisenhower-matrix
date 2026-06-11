@@ -10,21 +10,15 @@ struct MatrixWidgetBundle: WidgetBundle {
 
 struct MatrixWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "MatrixWidget", provider: StubProvider()) { _ in
-            Text("매트릭스").containerBackground(.fill.tertiary, for: .widget)
+        StaticConfiguration(kind: "MatrixWidget", provider: MatrixProvider()) { entry in
+            MatrixWidgetEntryView(entry: entry)
+                .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("아이젠하워 매트릭스")
-    }
-}
-
-struct StubEntry: TimelineEntry { let date: Date }
-
-struct StubProvider: TimelineProvider {
-    func placeholder(in context: Context) -> StubEntry { StubEntry(date: .now) }
-    func getSnapshot(in context: Context, completion: @escaping (StubEntry) -> Void) {
-        completion(StubEntry(date: .now))
-    }
-    func getTimeline(in context: Context, completion: @escaping (Timeline<StubEntry>) -> Void) {
-        completion(Timeline(entries: [StubEntry(date: .now)], policy: .never))
+        .description("사분면별 할 일을 한눈에 보고 완료를 체크합니다.")
+        .supportedFamilies([
+            .systemSmall, .systemMedium, .systemLarge,
+            .accessoryCircular, .accessoryRectangular, .accessoryInline
+        ])
     }
 }
