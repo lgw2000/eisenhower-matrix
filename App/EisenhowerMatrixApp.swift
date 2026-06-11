@@ -7,7 +7,7 @@ struct EisenhowerMatrixApp: App {
     @State private var store: TodoStore
 
     init() {
-        // 컨테이너 없이는 앱이 동작할 수 없으므로 실패 시 즉시 크래시가 낫다.
+        // 스키마 손상 등 복구 불가능한 실패만 여기 도달한다 (App Group 불가 시엔 로컬 폴백).
         let container = try! TodoStore.makeContainer()
         _store = State(initialValue: TodoStore(container: container))
     }

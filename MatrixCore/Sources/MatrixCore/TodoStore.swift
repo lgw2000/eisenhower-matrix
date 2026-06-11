@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftData
+import os
 #if os(iOS)
 import WidgetKit
 #endif
@@ -27,6 +28,8 @@ public final class TodoStore {
             config = ModelConfiguration(schema: schema, groupContainer: .identifier(AppGroup.id))
         } else {
             // 시뮬레이터 비서명 환경 등 App Group 접근 불가 시 기본 경로 사용
+            Logger(subsystem: "com.gunwoo.eisenhower", category: "store")
+                .fault("App Group \(AppGroup.id, privacy: .public) 사용 불가 — 로컬 저장소로 폴백. 위젯과 데이터가 공유되지 않습니다.")
             config = ModelConfiguration(schema: schema)
         }
         return try ModelContainer(for: schema, configurations: [config])

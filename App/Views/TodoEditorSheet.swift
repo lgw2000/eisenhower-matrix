@@ -89,6 +89,9 @@ struct TodoEditorSheet: View {
                     .notificationSettings().authorizationStatus
                 notificationsDenied = (status == .denied)
             }
+            .onChange(of: title) {
+                suggestion = nil
+            }
         }
     }
 
@@ -194,7 +197,7 @@ struct TodoEditorSheet: View {
                 existing.dueDate = due
                 existing.reminderDate = reminder
                 existing.tags = tags
-                if let reason { existing.llmReason = reason }
+                existing.llmReason = reason
                 try store.save()
                 syncNotification(for: existing)
             } else {
