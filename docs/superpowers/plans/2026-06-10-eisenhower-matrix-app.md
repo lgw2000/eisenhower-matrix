@@ -2486,8 +2486,8 @@ struct AddTodoIntent: AppIntent {
             manual: quadrant?.quadrant,
             llmEnabled: settings.llmModeEnabled
         ) {
-            // Siri 응답 지연을 막기 위해 10초 타임아웃 (스펙 §7)
-            try await OllamaClient(settings: settings, timeout: 10)
+            // Siri 인텐트 실행 버짓(~10초) 안에 폴백 다이얼로그까지 보장하기 위해 8초로 제한 (스펙 §7)
+            try await OllamaClient(settings: settings, timeout: 8)
                 .classify(title: taskTitle, note: "", dueDate: nil)
         }
 
