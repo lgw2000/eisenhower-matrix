@@ -19,13 +19,16 @@ struct AddTodoIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard !taskTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw $taskTitle.needsValueError("무엇을 추가할까요?")
+        }
         let settings = AppSettings.shared
         let resolution = await QuadrantResolver.resolve(
             manual: quadrant?.quadrant,
             llmEnabled: settings.llmModeEnabled
         ) {
-            // Siri 응답 지연을 막기 위해 10초 타임아웃 (스펙 §7)
-            try await OllamaClient(settings: settings, timeout: 10)
+            // Siri 인텐트 실행 버짓(~10초) 안에 폴백 다이얼로그까지 보장하기 위해 8초로 제한 (스펙 §7)
+            try await OllamaClient(settings: settings, timeout: 8)
                 .classify(title: taskTitle, note: "", dueDate: nil)
         }
 
@@ -39,7 +42,7 @@ struct AddTodoIntent: AppIntent {
         case .llm:
             dialog = "AI가 분류해서 '\(taskTitle)'을(를) '\(resolution.quadrant.name)'에 추가했어요."
         case .fallback:
-            dialog = "서버 연결에 실패해서 '\(taskTitle)'을(를) '계획'에 추가했어요."
+            dialog = "서버 연결에 실패해서 '\(taskTitle)'을(를) '\(resolution.quadrant.name)'에 추가했어요."
         }
         return .result(dialog: dialog)
     }
