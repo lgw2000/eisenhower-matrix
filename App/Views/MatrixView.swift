@@ -3,10 +3,14 @@ import SwiftData
 import MatrixCore
 
 struct MatrixView: View {
+    @Environment(TodoStore.self) private var store
     @Query(sort: \TodoItem.createdAt) private var todos: [TodoItem]
     @State private var selectedTag: String?
     @State private var showingAdd = false
     @State private var showingSettings = false
+    @State private var searchText = ""
+    @State private var editingFromSearch: TodoItem?
+    @State private var path: [Quadrant] = []
 
     private var filtered: [TodoItem] {
         guard let tag = selectedTag else { return todos }
@@ -17,28 +21,45 @@ struct MatrixView: View {
         Array(Set(todos.flatMap(\.tags))).sorted()
     }
 
+    private var searchResults: [TodoItem] {
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return [] }
+        let matches = todos.filter { item in
+            item.title.localizedCaseInsensitiveContains(query) ||
+            item.note.localizedCaseInsensitiveContains(query) ||
+            item.tags.contains { $0.localizedCaseInsensitiveContains(query) }
+        }
+        return TodoSorting.priorityOrder(matches.filter { !$0.isDone })
+            + matches.filter(\.isDone)
+    }
+
     private func items(in quadrant: Quadrant) -> [TodoItem] {
         TodoSorting.displayOrder(filtered.filter { $0.quadrant == quadrant && !$0.isDone })
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             VStack(spacing: 8) {
-                if !allTags.isEmpty {
-                    tagFilterBar
-                }
-                Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-                    GridRow {
-                        QuadrantCardView(quadrant: .q1, items: items(in: .q1))
-                        QuadrantCardView(quadrant: .q2, items: items(in: .q2))
+                if !searchText.trimmingCharacters(in: .whitespaces).isEmpty {
+                    searchResultsList
+                } else {
+                    if !allTags.isEmpty {
+                        tagFilterBar
                     }
-                    GridRow {
-                        QuadrantCardView(quadrant: .q3, items: items(in: .q3))
-                        QuadrantCardView(quadrant: .q4, items: items(in: .q4))
+                    Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                        GridRow {
+                            QuadrantCardView(quadrant: .q1, items: items(in: .q1))
+                            QuadrantCardView(quadrant: .q2, items: items(in: .q2))
+                        }
+                        GridRow {
+                            QuadrantCardView(quadrant: .q3, items: items(in: .q3))
+                            QuadrantCardView(quadrant: .q4, items: items(in: .q4))
+                        }
                     }
+                    .padding(.horizontal, 8)
                 }
-                .padding(.horizontal, 8)
             }
+            .searchable(text: $searchText, prompt: "제목·메모·태그 검색")
             .navigationTitle("아이젠하워 매트릭스")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Quadrant.self) { quadrant in
@@ -66,7 +87,32 @@ struct MatrixView: View {
             .sheet(isPresented: $showingSettings) {
                 SettingsView()
             }
+            .sheet(item: $editingFromSearch) {
+                TodoEditorSheet(existing: $0)
+            }
+            .onOpenURL { url in
+                guard let link = DeepLink(url: url) else { return }
+                switch link {
+                case .quadrant(let q):
+                    path = [q]
+                case .item(let id):
+                    if let item = store.todo(id: id) {
+                        path = [item.quadrant]
+                    }
+                case .inbox, .review:
+                    break  // 2·3단계에서 처리
+                }
+            }
         }
+    }
+
+    private var searchResultsList: some View {
+        List {
+            ForEach(searchResults) { item in
+                TodoListRow(item: item, showsQuadrant: true) { editingFromSearch = $0 }
+            }
+        }
+        .listStyle(.plain)
     }
 
     private var tagFilterBar: some View {

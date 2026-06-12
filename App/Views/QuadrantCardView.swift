@@ -46,10 +46,7 @@ struct TodoRowCompact: View {
     var body: some View {
         HStack(spacing: 6) {
             Button {
-                try? store.toggleDone(item)
-                if item.isDone {
-                    NotificationScheduler.cancel(id: item.id)
-                }
+                TodoActions.toggle(item, store: store)
             } label: {
                 Image(systemName: item.isDone ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(item.quadrant.tint)
@@ -59,6 +56,11 @@ struct TodoRowCompact: View {
                 .font(.caption)
                 .strikethrough(item.isDone)
                 .lineLimit(1)
+            if item.isOverdue() {
+                Image(systemName: "exclamationmark.circle.fill")
+                    .font(.caption2)
+                    .foregroundStyle(.red)
+            }
         }
     }
 }

@@ -51,6 +51,7 @@ struct SmallMatrixView: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .widgetURL(DeepLink.quadrantURL(.q1))
     }
 }
 
@@ -71,32 +72,34 @@ struct MediumMatrixView: View {
     }
 
     private func quadrantCell(_ q: Quadrant) -> some View {
-        HStack(spacing: 4) {
-            VStack(alignment: .leading, spacing: 1) {
-                HStack(spacing: 4) {
-                    Text(q.name).font(.caption2.bold()).foregroundStyle(q.tint)
-                    Text("\(snapshot.count(for: q))").font(.caption2).foregroundStyle(.secondary)
-                }
-                if let first = snapshot.top(for: q).first {
-                    HStack(spacing: 3) {
-                        Button(intent: ToggleTodoIntent(id: first.id)) {
-                            Image(systemName: "circle")
-                                .font(.caption2)
-                                .frame(width: 24, height: 24)
-                                .contentShape(Rectangle())
+        Link(destination: DeepLink.quadrantURL(q)) {
+            HStack(spacing: 4) {
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(spacing: 4) {
+                        Text(q.name).font(.caption2.bold()).foregroundStyle(q.tint)
+                        Text("\(snapshot.count(for: q))").font(.caption2).foregroundStyle(.secondary)
+                    }
+                    if let first = snapshot.top(for: q).first {
+                        HStack(spacing: 3) {
+                            Button(intent: ToggleTodoIntent(id: first.id)) {
+                                Image(systemName: "circle")
+                                    .font(.caption2)
+                                    .frame(width: 24, height: 24)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(q.tint)
+                            .accessibilityLabel("완료: \(first.title)")
+                            Text(first.title).font(.caption2).lineLimit(1)
                         }
-                        .buttonStyle(.plain)
-                        .foregroundStyle(q.tint)
-                        .accessibilityLabel("완료: \(first.title)")
-                        Text(first.title).font(.caption2).lineLimit(1)
                     }
                 }
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
+            .padding(5)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(RoundedRectangle(cornerRadius: 8).fill(q.tint.opacity(0.12)))
         }
-        .padding(5)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: 8).fill(q.tint.opacity(0.12)))
     }
 }
 
@@ -117,34 +120,36 @@ struct LargeMatrixView: View {
     }
 
     private func quadrantCell(_ q: Quadrant) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack {
-                Text(q.name).font(.caption.bold()).foregroundStyle(q.tint)
-                Spacer()
-                Text("\(snapshot.count(for: q))").font(.caption.bold()).foregroundStyle(.secondary)
-            }
-            ForEach(snapshot.top(for: q)) { item in
-                HStack(spacing: 4) {
-                    Button(intent: ToggleTodoIntent(id: item.id)) {
-                        Image(systemName: "circle")
-                            .font(.caption2)
-                            .frame(width: 24, height: 24)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(q.tint)
-                    .accessibilityLabel("완료: \(item.title)")
-                    Text(item.title).font(.caption2).lineLimit(1)
+        Link(destination: DeepLink.quadrantURL(q)) {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack {
+                    Text(q.name).font(.caption.bold()).foregroundStyle(q.tint)
+                    Spacer()
+                    Text("\(snapshot.count(for: q))").font(.caption.bold()).foregroundStyle(.secondary)
                 }
+                ForEach(snapshot.top(for: q)) { item in
+                    HStack(spacing: 4) {
+                        Button(intent: ToggleTodoIntent(id: item.id)) {
+                            Image(systemName: "circle")
+                                .font(.caption2)
+                                .frame(width: 24, height: 24)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(q.tint)
+                        .accessibilityLabel("완료: \(item.title)")
+                        Text(item.title).font(.caption2).lineLimit(1)
+                    }
+                }
+                if snapshot.top(for: q).isEmpty {
+                    Text("비어 있음").font(.caption2).foregroundStyle(.tertiary)
+                }
+                Spacer(minLength: 0)
             }
-            if snapshot.top(for: q).isEmpty {
-                Text("비어 있음").font(.caption2).foregroundStyle(.tertiary)
-            }
-            Spacer(minLength: 0)
+            .padding(6)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(RoundedRectangle(cornerRadius: 10).fill(q.tint.opacity(0.12)))
         }
-        .padding(6)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: 10).fill(q.tint.opacity(0.12)))
     }
 }
 
@@ -158,6 +163,7 @@ struct CircularAccessoryView: View {
             Image(systemName: "flame.fill").font(.caption)
             Text("\(snapshot.count(for: .q1))").font(.title3.bold())
         }
+        .widgetURL(DeepLink.quadrantURL(.q1))
     }
 }
 
@@ -174,6 +180,7 @@ struct RectangularAccessoryView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .widgetURL(DeepLink.quadrantURL(.q1))
     }
 }
 
@@ -181,10 +188,13 @@ struct InlineAccessoryView: View {
     let snapshot: MatrixSnapshot
 
     var body: some View {
-        if let next = snapshot.nextUp {
-            Text("급한 일 \(snapshot.count(for: .q1))개 · \(next.title)")
-        } else {
-            Text("할 일 모두 완료")
+        Group {
+            if let next = snapshot.nextUp {
+                Text("급한 일 \(snapshot.count(for: .q1))개 · \(next.title)")
+            } else {
+                Text("할 일 모두 완료")
+            }
         }
+        .widgetURL(DeepLink.quadrantURL(.q1))
     }
 }

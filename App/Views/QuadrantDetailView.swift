@@ -22,13 +22,13 @@ struct QuadrantDetailView: View {
         List {
             Section("미완료 \(pending.count)") {
                 ForEach(pending) { item in
-                    row(item)
+                    TodoListRow(item: item) { editing = $0 }
                 }
             }
             if !done.isEmpty {
                 Section("완료 \(done.count)") {
                     ForEach(done) { item in
-                        row(item)
+                        TodoListRow(item: item) { editing = $0 }
                     }
                 }
             }
@@ -52,45 +52,4 @@ struct QuadrantDetailView: View {
         }
     }
 
-    private func row(_ item: TodoItem) -> some View {
-        HStack(spacing: 10) {
-            Button {
-                try? store.toggleDone(item)
-                if item.isDone {
-                    NotificationScheduler.cancel(id: item.id)
-                }
-            } label: {
-                Image(systemName: item.isDone ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(quadrant.tint)
-            }
-            .buttonStyle(.borderless)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(item.title).strikethrough(item.isDone)
-                HStack(spacing: 6) {
-                    if let due = item.dueDate {
-                        Label(due.formatted(date: .abbreviated, time: .omitted), systemImage: "calendar")
-                    }
-                    if item.reminderDate != nil {
-                        Image(systemName: "bell")
-                    }
-                    ForEach(item.tags, id: \.self) { tag in
-                        Text("#\(tag)")
-                    }
-                }
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-            }
-            Spacer()
-        }
-        .contentShape(Rectangle())
-        .onTapGesture { editing = item }
-        .swipeActions {
-            Button(role: .destructive) {
-                NotificationScheduler.cancel(id: item.id)
-                try? store.delete(item)
-            } label: {
-                Label("삭제", systemImage: "trash")
-            }
-        }
-    }
 }

@@ -36,6 +36,10 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true   # 원격 Ollama가 보통 평문 HTTP라 허용
         NSLocalNetworkUsageDescription: 로컬 네트워크의 Ollama 서버에 연결하기 위해 사용합니다.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.gunwoo.eisenhower
+            CFBundleURLSchemes:
+              - eisenhower
   MatrixWidget:
     type: app-extension
     platform: iOS

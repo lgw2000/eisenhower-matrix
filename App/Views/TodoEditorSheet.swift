@@ -223,10 +223,11 @@ struct TodoEditorSheet: View {
         guard let reminder = item.reminderDate, !item.isDone else { return }
         let id = item.id
         let itemTitle = item.title
+        let reason = item.llmReason
         Task {
             // 권한 요청이 끝난 뒤에 예약해야 최초 사용 시 첫 알림이 유실되지 않는다.
             await NotificationScheduler.requestAuthorizationIfNeeded()
-            NotificationScheduler.schedule(id: id, title: itemTitle, date: reminder)
+            NotificationScheduler.schedule(id: id, title: itemTitle, date: reminder, reason: reason)
         }
     }
 }

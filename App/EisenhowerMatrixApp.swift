@@ -4,6 +4,7 @@ import MatrixCore
 
 @main
 struct EisenhowerMatrixApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var store: TodoStore
 
     init() {
