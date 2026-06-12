@@ -12,6 +12,7 @@
 		1893BE4836673500330A4AB7 /* TodoListRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15D8304B75A57ED296530147 /* TodoListRow.swift */; };
 		2DD7204ADD5252E32C9BD14B /* MatrixCore in Frameworks */ = {isa = PBXBuildFile; productRef = E8CC40FAF02C0A1F7E59C097 /* MatrixCore */; };
 		48A138DD474FB7553036C71D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42608D29B0FDB3F4AFD12C07 /* SettingsView.swift */; };
+		4E05AF2E5A742D53D1C1AEC1 /* GlassStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39E2B67F9363A8909783019B /* GlassStyle.swift */; };
 		4E232A102F39D5A3F26FB3B2 /* MatrixWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446A1BAA8272404260E889D1 /* MatrixWidgetBundle.swift */; };
 		52E74C2CD6FFDD15BD9F4011 /* TodoEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCA46905F9FB8C7F711CA3EE /* TodoEditorSheet.swift */; };
 		57AB9769E468C76C26AB9925 /* TodoActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E60CC70475118455E00A298 /* TodoActions.swift */; };
@@ -59,6 +60,7 @@
 		0DD104BA80A2B223025F1741 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0DFBA66AC3C3261FF1343429 /* EisenhowerMatrix.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EisenhowerMatrix.entitlements; sourceTree = "<group>"; };
 		15D8304B75A57ED296530147 /* TodoListRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoListRow.swift; sourceTree = "<group>"; };
+		39E2B67F9363A8909783019B /* GlassStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassStyle.swift; sourceTree = "<group>"; };
 		3DCA5674E8F923774F1876A8 /* MatrixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatrixView.swift; sourceTree = "<group>"; };
 		42608D29B0FDB3F4AFD12C07 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		43DE2FA2384188B08E89284E /* NotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationScheduler.swift; sourceTree = "<group>"; };
@@ -135,6 +137,7 @@
 		4B5845B9E23CA5F303E9913B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				39E2B67F9363A8909783019B /* GlassStyle.swift */,
 				3DCA5674E8F923774F1876A8 /* MatrixView.swift */,
 				83CA8952FA3DA5D39138E490 /* QuadrantCardView.swift */,
 				D3D875A34042780805D3B5A9 /* QuadrantDetailView.swift */,
@@ -284,6 +287,7 @@
 				C0C73FAB0CDBA36B59EDEC05 /* AppDelegate.swift in Sources */,
 				0EE4EDC3D7A586588BB2803E /* EisenhowerMatrixApp.swift in Sources */,
 				ECA9B9C6E76E158BBAC34404 /* GetTodosIntent.swift in Sources */,
+				4E05AF2E5A742D53D1C1AEC1 /* GlassStyle.swift in Sources */,
 				F74370BEC08BD44464715816 /* MatrixShortcuts.swift in Sources */,
 				F4ACAC5E11E99C655B87D5D1 /* MatrixView.swift in Sources */,
 				05F6E26C125204E3BC14895A /* NotificationScheduler.swift in Sources */,

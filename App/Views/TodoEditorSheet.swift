@@ -118,17 +118,15 @@ struct TodoEditorSheet: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
-            .background(
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(q.tint.opacity(quadrant == q ? 0.3 : 0.1))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(q.tint, lineWidth: quadrant == q ? 2 : 0)
-            )
-            .foregroundStyle(q.tint)
         }
         .buttonStyle(.plain)
+        .foregroundStyle(q.tint.opacity(quadrant == q ? 1.0 : 0.7))
+        .glassEffect(.regular.tint(q.tint.opacity(quadrant == q ? 0.45 : 0.15)).interactive(),
+                     in: .rect(cornerRadius: 12))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .strokeBorder(.white.opacity(quadrant == q ? 0.5 : 0), lineWidth: 1)
+        )
     }
 
     private var aiSuggestionSection: some View {
@@ -161,7 +159,8 @@ struct TodoEditorSheet: View {
                 }
                 .padding(8)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: 8).fill(Color(.systemGray6)))
+                .background(PaperPanel(cornerRadius: 10).padding(2))
+                .glassSlab(tint: suggestion.quadrant.tint, cornerRadius: 12)
             }
         }
     }

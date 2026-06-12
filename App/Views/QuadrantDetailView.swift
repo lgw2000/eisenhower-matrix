@@ -33,6 +33,8 @@ struct QuadrantDetailView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(AmbientBackground(intensity: 0.6))
         .navigationTitle("\(quadrant.name) — \(quadrant.subtitle)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

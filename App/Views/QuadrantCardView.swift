@@ -8,35 +8,39 @@ struct QuadrantCardView: View {
 
     var body: some View {
         NavigationLink(value: quadrant) {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(quadrant.name)
-                        .font(.headline)
-                        .foregroundStyle(quadrant.tint)
-                    Spacer()
-                    Text("\(items.count)")
-                        .font(.subheadline.bold())
+            ZStack {
+                PaperPanel()
+                    .padding(8)
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(quadrant.name)
+                            .font(.headline)
+                            .foregroundStyle(quadrant.tint)
+                        Spacer()
+                        Text("\(items.count)")
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.secondary)
+                    }
+                    Text(quadrant.subtitle)
+                        .font(.caption2)
                         .foregroundStyle(.secondary)
+                    Divider()
+                    ForEach(items.prefix(4)) { item in
+                        TodoRowCompact(item: item)
+                    }
+                    if items.isEmpty {
+                        Text("비어 있음")
+                            .font(.caption)
+                            .foregroundStyle(.tertiary)
+                    }
+                    Spacer(minLength: 0)
                 }
-                Text(quadrant.subtitle)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                Divider()
-                ForEach(items.prefix(4)) { item in
-                    TodoRowCompact(item: item)
-                }
-                if items.isEmpty {
-                    Text("비어 있음")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                }
-                Spacer(minLength: 0)
+                .padding(16)
             }
-            .padding(10)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(RoundedRectangle(cornerRadius: 14).fill(quadrant.tint.opacity(0.12)))
         }
         .buttonStyle(.plain)
+        .glassSlab(tint: quadrant.tint)
         .dropDestination(for: String.self) { ids, _ in
             var moved = false
             for idString in ids {

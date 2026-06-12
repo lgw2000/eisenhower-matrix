@@ -46,19 +46,23 @@ struct MatrixView: View {
                     if !allTags.isEmpty {
                         tagFilterBar
                     }
-                    Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-                        GridRow {
-                            QuadrantCardView(quadrant: .q1, items: items(in: .q1))
-                            QuadrantCardView(quadrant: .q2, items: items(in: .q2))
+                    GlassEffectContainer(spacing: 12) {
+                        Grid(horizontalSpacing: 12, verticalSpacing: 12) {
+                            GridRow {
+                                QuadrantCardView(quadrant: .q1, items: items(in: .q1))
+                                QuadrantCardView(quadrant: .q2, items: items(in: .q2))
+                            }
+                            GridRow {
+                                QuadrantCardView(quadrant: .q3, items: items(in: .q3))
+                                QuadrantCardView(quadrant: .q4, items: items(in: .q4))
+                            }
                         }
-                        GridRow {
-                            QuadrantCardView(quadrant: .q3, items: items(in: .q3))
-                            QuadrantCardView(quadrant: .q4, items: items(in: .q4))
-                        }
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 8)
                     }
-                    .padding(.horizontal, 8)
                 }
             }
+            .background(AmbientBackground())
             .searchable(text: $searchText, prompt: "제목·메모·태그 검색")
             .navigationTitle("아이젠하워 매트릭스")
             .navigationBarTitleDisplayMode(.inline)
@@ -113,6 +117,7 @@ struct MatrixView: View {
             }
         }
         .listStyle(.plain)
+        .scrollContentBackground(.hidden)
     }
 
     private var tagFilterBar: some View {
@@ -126,7 +131,11 @@ struct MatrixView: View {
                             .font(.caption)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 5)
-                            .background(Capsule().fill(selectedTag == tag ? Color.accentColor.opacity(0.25) : Color(.systemGray5)))
+                            .glassEffect(
+                                .regular
+                                    .tint(selectedTag == tag ? Color.accentColor.opacity(0.45) : Color.clear.opacity(0))
+                                    .interactive(),
+                                in: .capsule)
                     }
                     .buttonStyle(.plain)
                 }
