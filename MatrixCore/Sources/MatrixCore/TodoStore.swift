@@ -70,6 +70,18 @@ public final class TodoStore {
         try save()
     }
 
+    /// id로 항목 조회 (알림 액션·딥링크·드래그에서 사용).
+    public func todo(id: UUID) -> TodoItem? {
+        let descriptor = FetchDescriptor<TodoItem>(predicate: #Predicate { $0.id == id })
+        return (try? context.fetch(descriptor))?.first
+    }
+
+    /// 사분면 이동 (드래그&드롭·승격 제안에서 사용).
+    public func move(_ item: TodoItem, to quadrant: Quadrant) throws {
+        item.quadrant = quadrant
+        try save()
+    }
+
     public func incompleteTodos(in quadrant: Quadrant? = nil) -> [TodoItem] {
         let descriptor = FetchDescriptor<TodoItem>(predicate: #Predicate { !$0.isDone })
         let items = (try? context.fetch(descriptor)) ?? []

@@ -52,4 +52,20 @@ struct TodoStoreTests {
         let items = store.incompleteTodos(in: .q1)
         #expect(items.map(\.title) == ["빠른 일", "늦은 일"])
     }
+
+    @Test func todoByIdFindsItem() throws {
+        let store = try makeStore()
+        let item = try store.add(title: "찾기", quadrant: .q1)
+        #expect(store.todo(id: item.id)?.title == "찾기")
+        #expect(store.todo(id: UUID()) == nil)
+    }
+
+    @Test func moveChangesQuadrant() throws {
+        let store = try makeStore()
+        let item = try store.add(title: "이동", quadrant: .q2)
+        try store.move(item, to: .q1)
+        #expect(item.quadrant == .q1)
+        #expect(store.incompleteTodos(in: .q1).count == 1)
+        #expect(store.incompleteTodos(in: .q2).isEmpty)
+    }
 }

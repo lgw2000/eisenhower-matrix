@@ -42,3 +42,11 @@ public final class TodoItem {
         self.llmReason = llmReason
     }
 }
+
+public extension TodoItem {
+    /// 마감일이 오늘 이전이고 아직 미완료면 true (마감 = 날짜 단위).
+    func isOverdue(now: Date = .now) -> Bool {
+        guard let dueDate, !isDone else { return false }
+        return dueDate < Calendar.current.startOfDay(for: now)
+    }
+}
