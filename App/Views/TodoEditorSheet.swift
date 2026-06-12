@@ -127,7 +127,7 @@ struct TodoEditorSheet: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
                 .foregroundStyle(quadrant == q ? AnyShapeStyle(.white) : AnyShapeStyle(q.tint))
-                .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 12))
+                .glassEffect(.clear.interactive(), in: .rect(cornerRadius: 12))
             }
         }
         .buttonStyle(.plain)

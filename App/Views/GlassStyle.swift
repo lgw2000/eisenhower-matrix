@@ -77,7 +77,7 @@ struct InkGlassCard<Content: View>: View {
         ZStack {
             InkBackdrop(tint: tint, cornerRadius: cornerRadius)
             content()
-                .glassEffect(.regular.interactive(), in: .rect(cornerRadius: cornerRadius))
+                .glassEffect(.clear.interactive(), in: .rect(cornerRadius: cornerRadius))
             GlassGlare(cornerRadius: cornerRadius)
                 .allowsHitTesting(false)
         }

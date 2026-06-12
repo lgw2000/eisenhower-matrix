@@ -139,7 +139,7 @@ struct MatrixView: View {
                                 .foregroundStyle(selectedTag == tag ? .white : .primary)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
-                                .glassEffect(.regular.interactive(), in: .capsule)
+                                .glassEffect(.clear.interactive(), in: .capsule)
                         }
                     }
                     .buttonStyle(.plain)
