@@ -2,6 +2,7 @@ import SwiftUI
 import MatrixCore
 
 struct QuadrantCardView: View {
+    @Environment(TodoStore.self) private var store
     let quadrant: Quadrant
     let items: [TodoItem]  // 미완료, 정렬 완료
 
@@ -36,6 +37,17 @@ struct QuadrantCardView: View {
             .background(RoundedRectangle(cornerRadius: 14).fill(quadrant.tint.opacity(0.12)))
         }
         .buttonStyle(.plain)
+        .dropDestination(for: String.self) { ids, _ in
+            var moved = false
+            for idString in ids {
+                guard let id = UUID(uuidString: idString),
+                      let item = store.todo(id: id),
+                      item.quadrant != quadrant else { continue }
+                try? store.move(item, to: quadrant)
+                moved = true
+            }
+            return moved
+        }
     }
 }
 
@@ -62,5 +74,6 @@ struct TodoRowCompact: View {
                     .foregroundStyle(.red)
             }
         }
+        .draggable(item.id.uuidString)
     }
 }

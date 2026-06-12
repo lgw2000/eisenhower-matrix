@@ -35,8 +35,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                 }
             case NotificationScheduler.snoozeAction:
                 if let item = store.todo(id: id), !item.isDone {
+                    let snoozed = Date.now.addingTimeInterval(3600)
+                    item.reminderDate = snoozed
+                    try? store.save()
                     NotificationScheduler.schedule(id: id, title: item.title,
-                                                   date: .now.addingTimeInterval(3600),
+                                                   date: snoozed,
                                                    reason: item.llmReason)
                 }
             default:
