@@ -14,14 +14,17 @@ struct QuadrantCardView: View {
                         Text(quadrant.name)
                             .font(.headline)
                             .foregroundStyle(.white)
+                            .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
                         Spacer()
                         Text("\(items.count)")
                             .font(.subheadline.bold())
                             .foregroundStyle(.white.opacity(0.9))
+                            .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
                     }
                     Text(quadrant.subtitle)
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.85))
+                        .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
                     Divider()
                         .padding(.top, 2)
                     ForEach(items.prefix(4)) { item in

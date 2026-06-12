@@ -21,23 +21,27 @@ struct AmbientBackground: View {
 
 /// 유리 아래에서 비쳐 보이는 채도 높은 "잉크" 면.
 /// 위쪽은 진하고 아래로 갈수록 사라져 하단 콘텐츠의 대비를 지킨다.
+/// 라이트 모드는 흰 배경이 색을 희석하므로 잉크를 더 진하고 덜 흐리게 깐다.
 struct InkBackdrop: View {
+    @Environment(\.colorScheme) private var colorScheme
     let tint: Color
     var cornerRadius: CGFloat = 24
+
+    private var isDark: Bool { colorScheme == .dark }
 
     var body: some View {
         RoundedRectangle(cornerRadius: cornerRadius)
             .fill(
                 LinearGradient(
                     stops: [
-                        .init(color: tint.opacity(0.95), location: 0),
-                        .init(color: tint.opacity(0.45), location: 0.32),
-                        .init(color: tint.opacity(0.07), location: 0.62),
+                        .init(color: tint.opacity(isDark ? 0.95 : 1.0), location: 0),
+                        .init(color: tint.opacity(isDark ? 0.45 : 0.62), location: 0.32),
+                        .init(color: tint.opacity(isDark ? 0.07 : 0.10), location: 0.62),
                         .init(color: .clear, location: 1)
                     ],
                     startPoint: .top, endPoint: .bottom))
-            .blur(radius: 10)
-            .padding(6)
+            .blur(radius: isDark ? 10 : 5)
+            .padding(isDark ? 6 : 4)
     }
 }
 
