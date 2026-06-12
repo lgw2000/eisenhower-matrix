@@ -51,6 +51,22 @@ struct SmallMatrixView: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background {
+            ZStack {
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Color(.systemBackground).opacity(0.55))
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(.ultraThinMaterial)
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Color.red.opacity(0.08))
+                RoundedRectangle(cornerRadius: 14)
+                    .strokeBorder(
+                        LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.05)],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                        lineWidth: 1)
+            }
+        }
         .widgetURL(DeepLink.quadrantURL(.q1))
     }
 }
@@ -98,7 +114,21 @@ struct MediumMatrixView: View {
             }
             .padding(5)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(RoundedRectangle(cornerRadius: 8).fill(q.tint.opacity(0.12)))
+            .background {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(Color(.systemBackground).opacity(0.55))   // 종이
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(.ultraThinMaterial)                        // 유리
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(q.tint.opacity(0.10))                      // 색 비침
+                    RoundedRectangle(cornerRadius: 10)
+                        .strokeBorder(
+                            LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.05)],
+                                           startPoint: .topLeading, endPoint: .bottomTrailing),
+                            lineWidth: 1)                                // 유리 모서리 하이라이트
+                }
+            }
         }
     }
 }
@@ -148,7 +178,21 @@ struct LargeMatrixView: View {
             }
             .padding(6)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(RoundedRectangle(cornerRadius: 10).fill(q.tint.opacity(0.12)))
+            .background {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(Color(.systemBackground).opacity(0.55))   // 종이
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(.ultraThinMaterial)                        // 유리
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(q.tint.opacity(0.10))                      // 색 비침
+                    RoundedRectangle(cornerRadius: 10)
+                        .strokeBorder(
+                            LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.05)],
+                                           startPoint: .topLeading, endPoint: .bottomTrailing),
+                            lineWidth: 1)                                // 유리 모서리 하이라이트
+                }
+            }
         }
     }
 }
