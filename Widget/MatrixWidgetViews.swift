@@ -35,7 +35,7 @@ struct SmallMatrixView: View {
         VStack(alignment: .leading, spacing: 4) {
             Label("즉시 실행", systemImage: "flame.fill")
                 .font(.caption.bold())
-                .foregroundStyle(.red)
+                .foregroundStyle(.white)
             Text("\(snapshot.count(for: .q1))")
                 .font(.system(size: 36, weight: .bold, design: .rounded))
             if let next = snapshot.top(for: .q1).first {
@@ -55,14 +55,19 @@ struct SmallMatrixView: View {
         .background {
             ZStack {
                 RoundedRectangle(cornerRadius: 14)
-                    .fill(Color(.systemBackground).opacity(0.55))
+                    .fill(Color(.systemBackground).opacity(0.45))
                 RoundedRectangle(cornerRadius: 14)
-                    .fill(.ultraThinMaterial)
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(Color.red.opacity(0.08))
+                    .fill(
+                        LinearGradient(
+                            stops: [
+                                .init(color: Color.red.opacity(0.85), location: 0),
+                                .init(color: Color.red.opacity(0.30), location: 0.4),
+                                .init(color: Color.red.opacity(0.04), location: 1)
+                            ],
+                            startPoint: .top, endPoint: .bottom))
                 RoundedRectangle(cornerRadius: 14)
                     .strokeBorder(
-                        LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.05)],
+                        LinearGradient(colors: [.white.opacity(0.8), .white.opacity(0.08)],
                                        startPoint: .topLeading, endPoint: .bottomTrailing),
                         lineWidth: 1)
             }
@@ -92,8 +97,8 @@ struct MediumMatrixView: View {
             HStack(spacing: 4) {
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 4) {
-                        Text(q.name).font(.caption2.bold()).foregroundStyle(q.tint)
-                        Text("\(snapshot.count(for: q))").font(.caption2).foregroundStyle(.secondary)
+                        Text(q.name).font(.caption2.bold()).foregroundStyle(.white)
+                        Text("\(snapshot.count(for: q))").font(.caption2).foregroundStyle(.white.opacity(0.85))
                     }
                     if let first = snapshot.top(for: q).first {
                         HStack(spacing: 3) {
@@ -117,16 +122,21 @@ struct MediumMatrixView: View {
             .background {
                 ZStack {
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(Color(.systemBackground).opacity(0.55))   // 종이
+                        .fill(Color(.systemBackground).opacity(0.45))
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(.ultraThinMaterial)                        // 유리
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(q.tint.opacity(0.10))                      // 색 비침
+                        .fill(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: q.tint.opacity(0.90), location: 0),
+                                    .init(color: q.tint.opacity(0.35), location: 0.45),
+                                    .init(color: q.tint.opacity(0.05), location: 1)
+                                ],
+                                startPoint: .top, endPoint: .bottom))
                     RoundedRectangle(cornerRadius: 10)
                         .strokeBorder(
-                            LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.05)],
+                            LinearGradient(colors: [.white.opacity(0.8), .white.opacity(0.08)],
                                            startPoint: .topLeading, endPoint: .bottomTrailing),
-                            lineWidth: 1)                                // 유리 모서리 하이라이트
+                            lineWidth: 1)
                 }
             }
         }
@@ -153,9 +163,9 @@ struct LargeMatrixView: View {
         Link(destination: DeepLink.quadrantURL(q)) {
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
-                    Text(q.name).font(.caption.bold()).foregroundStyle(q.tint)
+                    Text(q.name).font(.caption.bold()).foregroundStyle(.white)
                     Spacer()
-                    Text("\(snapshot.count(for: q))").font(.caption.bold()).foregroundStyle(.secondary)
+                    Text("\(snapshot.count(for: q))").font(.caption.bold()).foregroundStyle(.white.opacity(0.85))
                 }
                 ForEach(snapshot.top(for: q)) { item in
                     HStack(spacing: 4) {
@@ -181,16 +191,21 @@ struct LargeMatrixView: View {
             .background {
                 ZStack {
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(Color(.systemBackground).opacity(0.55))   // 종이
+                        .fill(Color(.systemBackground).opacity(0.45))
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(.ultraThinMaterial)                        // 유리
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(q.tint.opacity(0.10))                      // 색 비침
+                        .fill(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: q.tint.opacity(0.90), location: 0),
+                                    .init(color: q.tint.opacity(0.35), location: 0.45),
+                                    .init(color: q.tint.opacity(0.05), location: 1)
+                                ],
+                                startPoint: .top, endPoint: .bottom))
                     RoundedRectangle(cornerRadius: 10)
                         .strokeBorder(
-                            LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.05)],
+                            LinearGradient(colors: [.white.opacity(0.8), .white.opacity(0.08)],
                                            startPoint: .topLeading, endPoint: .bottomTrailing),
-                            lineWidth: 1)                                // 유리 모서리 하이라이트
+                            lineWidth: 1)
                 }
             }
         }
