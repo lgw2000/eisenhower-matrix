@@ -191,13 +191,19 @@ struct TodoEditorSheet: View {
 
         do {
             if let existing {
+                let quadrantChanged = existing.quadrant != quadrant
                 existing.title = title
                 existing.note = note
                 existing.quadrant = quadrant
                 existing.dueDate = due
                 existing.reminderDate = reminder
                 existing.tags = tags
-                existing.llmReason = reason
+                if suggestion != nil {
+                    existing.llmReason = reason          // 새 제안과 일치하면 기록, 불일치면 nil
+                } else if quadrantChanged {
+                    existing.llmReason = nil             // 제안 없이 사분면 변경 → 기존 이유 무효
+                }
+                // 제안도 없고 사분면도 그대로면 기존 이유 유지
                 try store.save()
                 syncNotification(for: existing)
             } else {
@@ -214,9 +220,13 @@ struct TodoEditorSheet: View {
 
     private func syncNotification(for item: TodoItem) {
         NotificationScheduler.cancel(id: item.id)
-        if let reminder = item.reminderDate, !item.isDone {
-            NotificationScheduler.schedule(id: item.id, title: item.title, date: reminder)
-            Task { await NotificationScheduler.requestAuthorizationIfNeeded() }
+        guard let reminder = item.reminderDate, !item.isDone else { return }
+        let id = item.id
+        let itemTitle = item.title
+        Task {
+            // 권한 요청이 끝난 뒤에 예약해야 최초 사용 시 첫 알림이 유실되지 않는다.
+            await NotificationScheduler.requestAuthorizationIfNeeded()
+            NotificationScheduler.schedule(id: id, title: itemTitle, date: reminder)
         }
     }
 }

@@ -85,6 +85,7 @@ struct OllamaClientTests {
             #expect(messages?.count == 2)
             #expect(messages?.first?["role"] as? String == "system")
             #expect(messages?.last?["role"] as? String == "user")
+            #expect(request.timeoutInterval == 30)
             return (MockURLProtocol.response(for: request),
                     try! JSONSerialization.data(withJSONObject: ["message": ["role": "assistant", "content": #"{"quadrant": 2, "reason": "ok"}"#]]))
         }
