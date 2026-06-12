@@ -33,15 +33,23 @@ struct InkBackdrop: View {
         RoundedRectangle(cornerRadius: cornerRadius)
             .fill(
                 LinearGradient(
-                    stops: [
-                        .init(color: tint.opacity(isDark ? 0.95 : 1.0), location: 0),
-                        .init(color: tint.opacity(isDark ? 0.45 : 0.62), location: 0.32),
-                        .init(color: tint.opacity(isDark ? 0.07 : 0.10), location: 0.62),
-                        .init(color: .clear, location: 1)
-                    ],
+                    stops: isDark
+                        ? [
+                            .init(color: tint.opacity(0.95), location: 0),
+                            .init(color: tint.opacity(0.45), location: 0.32),
+                            .init(color: tint.opacity(0.07), location: 0.62),
+                            .init(color: .clear, location: 1)
+                        ]
+                        : [
+                            .init(color: tint, location: 0),
+                            .init(color: tint.opacity(0.92), location: 0.18),
+                            .init(color: tint.opacity(0.30), location: 0.45),
+                            .init(color: tint.opacity(0.05), location: 0.75),
+                            .init(color: .clear, location: 1)
+                        ],
                     startPoint: .top, endPoint: .bottom))
-            .blur(radius: isDark ? 10 : 5)
-            .padding(isDark ? 6 : 4)
+            .blur(radius: isDark ? 10 : 2)
+            .padding(isDark ? 6 : 3)
     }
 }
 
