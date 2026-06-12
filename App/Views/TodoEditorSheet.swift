@@ -112,21 +112,25 @@ struct TodoEditorSheet: View {
         Button {
             quadrant = q
         } label: {
-            VStack(spacing: 2) {
-                Text(q.name).font(.subheadline.bold())
-                Text(q.subtitle).font(.caption2)
+            ZStack {
+                if quadrant == q {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(LinearGradient(colors: [q.tint, q.tint.opacity(0.65)],
+                                             startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .blur(radius: 3)
+                        .padding(3)
+                }
+                VStack(spacing: 2) {
+                    Text(q.name).font(.subheadline.bold())
+                    Text(q.subtitle).font(.caption2)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .foregroundStyle(quadrant == q ? AnyShapeStyle(.white) : AnyShapeStyle(q.tint))
+                .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 12))
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
         }
         .buttonStyle(.plain)
-        .foregroundStyle(q.tint.opacity(quadrant == q ? 1.0 : 0.7))
-        .glassEffect(.regular.tint(q.tint.opacity(quadrant == q ? 0.45 : 0.15)).interactive(),
-                     in: .rect(cornerRadius: 12))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .strokeBorder(.white.opacity(quadrant == q ? 0.5 : 0), lineWidth: 1)
-        )
     }
 
     private var aiSuggestionSection: some View {
@@ -145,22 +149,22 @@ struct TodoEditorSheet: View {
             }
             .disabled(isClassifying || title.trimmingCharacters(in: .whitespaces).isEmpty)
             if let suggestion {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("제안: \(suggestion.quadrant.name) (\(suggestion.quadrant.subtitle))")
-                        .font(.subheadline.bold())
-                        .foregroundStyle(suggestion.quadrant.tint)
-                    Text(suggestion.reason)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Button("이 사분면 적용") {
-                        quadrant = suggestion.quadrant
+                InkGlassCard(tint: suggestion.quadrant.tint, cornerRadius: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("제안: \(suggestion.quadrant.name) (\(suggestion.quadrant.subtitle))")
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.white)
+                        Text(suggestion.reason)
+                            .font(.caption)
+                            .foregroundStyle(.primary)
+                        Button("이 사분면 적용") {
+                            quadrant = suggestion.quadrant
+                        }
+                        .font(.caption.bold())
                     }
-                    .font(.caption.bold())
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(8)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(PaperPanel(cornerRadius: 10).padding(2))
-                .glassSlab(tint: suggestion.quadrant.tint, cornerRadius: 12)
             }
         }
     }

@@ -8,39 +8,37 @@ struct QuadrantCardView: View {
 
     var body: some View {
         NavigationLink(value: quadrant) {
-            ZStack {
-                PaperPanel()
-                    .padding(8)
+            InkGlassCard(tint: quadrant.tint) {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(quadrant.name)
                             .font(.headline)
-                            .foregroundStyle(quadrant.tint)
+                            .foregroundStyle(.white)
                         Spacer()
                         Text("\(items.count)")
                             .font(.subheadline.bold())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.white.opacity(0.9))
                     }
                     Text(quadrant.subtitle)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.85))
                     Divider()
+                        .padding(.top, 2)
                     ForEach(items.prefix(4)) { item in
                         TodoRowCompact(item: item)
                     }
                     if items.isEmpty {
                         Text("비어 있음")
                             .font(.caption)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 0)
                 }
-                .padding(16)
+                .padding(14)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .buttonStyle(.plain)
-        .glassSlab(tint: quadrant.tint)
         .dropDestination(for: String.self) { ids, _ in
             var moved = false
             for idString in ids {

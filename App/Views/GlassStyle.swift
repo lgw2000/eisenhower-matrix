@@ -1,61 +1,75 @@
 import MatrixCore
 import SwiftUI
 
-/// 사분면 4색이 은은하게 섞인 앰비언트 배경 — 유리가 굴절할 빛을 제공한다.
+/// 거의 무채색의 밝은 스튜디오 배경 — 색은 카드의 '잉크'가 전담한다 (스펙 §8).
 struct AmbientBackground: View {
     @Environment(\.colorScheme) private var colorScheme
-    var intensity: Double = 1.0
+    var intensity: Double = 1.0  // 기존 호출부 호환용 (시각적으론 미세 차이만)
 
     var body: some View {
         ZStack {
-            Color(.systemBackground)
-            MeshGradient(
-                width: 3, height: 3,
-                points: [
-                    [0, 0], [0.5, 0], [1, 0],
-                    [0, 0.5], [0.5, 0.5], [1, 0.5],
-                    [0, 1], [0.5, 1], [1, 1]
-                ],
-                colors: [
-                    Quadrant.q1.tint, neutral, Quadrant.q2.tint,
-                    neutral, neutral, neutral,
-                    Quadrant.q3.tint, neutral, Quadrant.q4.tint
-                ]
-            )
-            .opacity((colorScheme == .dark ? 0.14 : 0.20) * intensity)
+            Color(.secondarySystemBackground)
+            LinearGradient(
+                colors: colorScheme == .dark
+                    ? [Color.white.opacity(0.06 * intensity), .clear]
+                    : [Color.white.opacity(0.85 * intensity), .clear],
+                startPoint: .top, endPoint: .center)
         }
         .ignoresSafeArea()
     }
-
-    private var neutral: Color { Color(.systemBackground) }
 }
 
-/// "종이" 레이어 — 유리 슬래브 안에 떠 있는 인쇄물.
-struct PaperPanel: View {
-    var cornerRadius: CGFloat = 18
-
-    var body: some View {
-        RoundedRectangle(cornerRadius: cornerRadius)
-            .fill(Color(.systemBackground).opacity(0.92))
-            .shadow(color: .black.opacity(0.12), radius: 1, y: 1)
-    }
-}
-
-/// 투명 유리 슬래브 — 콘텐츠를 감싸고 터치에 반응하며 떠 있는 그림자를 드리운다.
-struct GlassSlab: ViewModifier {
+/// 유리 아래에서 비쳐 보이는 채도 높은 "잉크" 면.
+/// 위쪽은 진하고 아래로 갈수록 사라져 하단 콘텐츠의 대비를 지킨다.
+struct InkBackdrop: View {
     let tint: Color
     var cornerRadius: CGFloat = 24
 
-    func body(content: Content) -> some View {
-        content
-            .glassEffect(.regular.tint(tint.opacity(0.25)).interactive(),
-                         in: .rect(cornerRadius: cornerRadius))
-            .shadow(color: tint.opacity(0.25), radius: 12, y: 6)
+    var body: some View {
+        RoundedRectangle(cornerRadius: cornerRadius)
+            .fill(
+                LinearGradient(
+                    stops: [
+                        .init(color: tint.opacity(0.95), location: 0),
+                        .init(color: tint.opacity(0.45), location: 0.32),
+                        .init(color: tint.opacity(0.07), location: 0.62),
+                        .init(color: .clear, location: 1)
+                    ],
+                    startPoint: .top, endPoint: .bottom))
+            .blur(radius: 10)
+            .padding(6)
     }
 }
 
-extension View {
-    func glassSlab(tint: Color, cornerRadius: CGFloat = 24) -> some View {
-        modifier(GlassSlab(tint: tint, cornerRadius: cornerRadius))
+/// 좌상단에서 비치는 유리 글레어 (빛 반사 테두리).
+struct GlassGlare: View {
+    var cornerRadius: CGFloat = 24
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: cornerRadius)
+            .strokeBorder(
+                LinearGradient(colors: [.white.opacity(0.7), .white.opacity(0.05), .clear],
+                               startPoint: .topLeading, endPoint: .bottomTrailing),
+                lineWidth: 1.2)
+    }
+}
+
+/// 투명 유리 카드: 잉크를 유리 '아래'에 깔고 무색 .clear 유리로 덮는다.
+/// 유리에 tint를 입히지 않는다 — 색은 굴절로만 비친다 (스펙 §8).
+struct InkGlassCard<Content: View>: View {
+    let tint: Color
+    var cornerRadius: CGFloat = 24
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        ZStack {
+            InkBackdrop(tint: tint, cornerRadius: cornerRadius)
+            content()
+                .glassEffect(.regular.interactive(), in: .rect(cornerRadius: cornerRadius))
+            GlassGlare(cornerRadius: cornerRadius)
+                .allowsHitTesting(false)
+        }
+        .shadow(color: .black.opacity(0.10), radius: 14, y: 8)
+        .shadow(color: tint.opacity(0.20), radius: 22, y: 10)
     }
 }

@@ -127,15 +127,20 @@ struct MatrixView: View {
                     Button {
                         selectedTag = selectedTag == tag ? nil : tag
                     } label: {
-                        Text("#\(tag)")
-                            .font(.caption)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .glassEffect(
-                                .regular
-                                    .tint(selectedTag == tag ? Color.accentColor.opacity(0.45) : Color.clear.opacity(0))
-                                    .interactive(),
-                                in: .capsule)
+                        ZStack {
+                            if selectedTag == tag {
+                                Capsule()
+                                    .fill(Color.accentColor.opacity(0.85))
+                                    .blur(radius: 4)
+                                    .padding(2)
+                            }
+                            Text("#\(tag)")
+                                .font(.caption)
+                                .foregroundStyle(selectedTag == tag ? .white : .primary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .glassEffect(.regular.interactive(), in: .capsule)
+                        }
                     }
                     .buttonStyle(.plain)
                 }
