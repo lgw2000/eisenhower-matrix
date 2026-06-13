@@ -73,15 +73,15 @@
 		911DBEEC7CF27D6279101DB0 /* AddTodoIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTodoIntent.swift; sourceTree = "<group>"; };
 		918B469A36D89F53639AE9C5 /* GetTodosIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetTodosIntent.swift; sourceTree = "<group>"; };
 		95D8C40D90AC7823E94350D2 /* EisenhowerMatrixApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EisenhowerMatrixApp.swift; sourceTree = "<group>"; };
-		96B5F1D16AF049116EE3BB68 /* MatrixWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MatrixWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		96B5F1D16AF049116EE3BB68 /* MatrixWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MatrixWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9E60CC70475118455E00A298 /* TodoActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoActions.swift; sourceTree = "<group>"; };
 		A96F866955AF8791CA212565 /* MatrixWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MatrixWidget.entitlements; sourceTree = "<group>"; };
 		AA2CB6600FF721AE4363360D /* MatrixProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatrixProvider.swift; sourceTree = "<group>"; };
 		AA520B0880520CCCBDC7191B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		CCA46905F9FB8C7F711CA3EE /* TodoEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoEditorSheet.swift; sourceTree = "<group>"; };
-		D02EE8AEF3DB767CD337849A /* EisenhowerMatrix.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EisenhowerMatrix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D02EE8AEF3DB767CD337849A /* EisenhowerMatrix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EisenhowerMatrix.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D3D875A34042780805D3B5A9 /* QuadrantDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadrantDetailView.swift; sourceTree = "<group>"; };
-		E573BA7C83A483BC57CB3344 /* MatrixCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MatrixCore; path = MatrixCore; sourceTree = SOURCE_ROOT; };
+		E573BA7C83A483BC57CB3344 /* MatrixCore */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MatrixCore; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -318,6 +318,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/EisenhowerMatrix.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 4D79G4MAT2;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -333,6 +334,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Widget/MatrixWidget.entitlements;
+				DEVELOPMENT_TEAM = 4D79G4MAT2;
 				INFOPLIST_FILE = Widget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -349,6 +351,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Widget/MatrixWidget.entitlements;
+				DEVELOPMENT_TEAM = 4D79G4MAT2;
 				INFOPLIST_FILE = Widget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -426,6 +429,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/EisenhowerMatrix.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 4D79G4MAT2;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

@@ -46,22 +46,10 @@ struct MatrixView: View {
                     if !allTags.isEmpty {
                         tagFilterBar
                     }
-                    GlassEffectContainer(spacing: 12) {
-                        Grid(horizontalSpacing: 12, verticalSpacing: 12) {
-                            GridRow {
-                                QuadrantCardView(quadrant: .q1, items: items(in: .q1))
-                                QuadrantCardView(quadrant: .q2, items: items(in: .q2))
-                            }
-                            GridRow {
-                                QuadrantCardView(quadrant: .q3, items: items(in: .q3))
-                                QuadrantCardView(quadrant: .q4, items: items(in: .q4))
-                            }
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.bottom, 8)
-                    }
+                    matrixGrid
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(AmbientBackground())
             .searchable(text: $searchText, prompt: "제목·메모·태그 검색")
             .navigationTitle("아이젠하워 매트릭스")
@@ -108,6 +96,26 @@ struct MatrixView: View {
                 }
             }
         }
+    }
+
+    private var matrixGrid: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                QuadrantCardView(quadrant: .q1, items: items(in: .q1)) { path = [$0] }
+                QuadrantCardView(quadrant: .q2, items: items(in: .q2)) { path = [$0] }
+            }
+            .frame(maxHeight: .infinity)
+
+            HStack(spacing: 10) {
+                QuadrantCardView(quadrant: .q3, items: items(in: .q3)) { path = [$0] }
+                QuadrantCardView(quadrant: .q4, items: items(in: .q4)) { path = [$0] }
+            }
+            .frame(maxHeight: .infinity)
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 8)
+        .padding(.bottom, 0)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
     private var searchResultsList: some View {
