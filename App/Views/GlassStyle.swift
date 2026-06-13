@@ -222,74 +222,102 @@ struct GlassGlare: View {
     }
 }
 
-/// 각 사분면에 맞게 붙는 투명한 개별 글래스 카드.
+/// 색 종이를 그보다 '큰' 투명 리퀴드 글래스가 덮는 카드.
+/// 종이는 inset 되어 유리보다 작고, 유리(.clear)는 종이와 배경을 실제로 굴절시킨다.
 struct ClearGlassCard<Content: View>: View {
     @Environment(\.colorScheme) private var colorScheme
     let tint: Color
-    var cornerRadius: CGFloat = 24
-    var glassPadding: CGFloat = 6
+    var cornerRadius: CGFloat = 26
+    var paperInset: CGFloat = 16
     var touchPoint: CGPoint?
     @ViewBuilder var content: () -> Content
 
     private var isDark: Bool { colorScheme == .dark }
-    private var shape: RoundedRectangle {
+    private var cardShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
     }
-    private var paperRadius: CGFloat {
-        LiquidGlassOptics.innerRadius(outer: cornerRadius, bezelWidth: glassPadding)
+    private var paperShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: max(8, cornerRadius - paperInset), style: .continuous)
     }
 
     var body: some View {
-        cardSurface
-            .shadow(color: .black.opacity(isDark ? 0.12 : 0.045), radius: 7, y: 4)
-            .shadow(color: tint.opacity(isDark ? 0.12 : 0.10), radius: 10, y: 5)
-    }
-
-    private var cardSurface: some View {
         ZStack {
-            shape
-                .fill(Color(.systemBackground).opacity(LiquidGlassOptics.glassBackgroundOpacity))
-            QuadrantPaperPanel(tint: tint, cornerRadius: paperRadius) {
-                content()
-            }
-            .padding(glassPadding)
-            QuadrantPaperLightLayer(
-                tint: tint,
-                cornerRadius: cornerRadius,
-                glassPadding: glassPadding)
+            // 1) 유리 림이 굴절할 부드러운 색 헤일로 (카드 전체 영역)
+            cardShape
+                .fill(tint.opacity(isDark ? 0.24 : 0.20))
+                .blur(radius: 16)
+
+            // 2) 유리 '아래' 놓인 색 종이 — inset 되어 유리보다 작다
+            paperShape
+                .fill(
+                    LinearGradient(
+                        stops: [
+                            .init(color: tint.opacity(isDark ? 0.96 : 0.94), location: 0),
+                            .init(color: tint.opacity(isDark ? 0.64 : 0.68), location: 0.5),
+                            .init(color: tint.opacity(isDark ? 0.30 : 0.42), location: 1)
+                        ],
+                        startPoint: .top, endPoint: .bottom))
+                .overlay(
+                    paperShape.fill(
+                        LinearGradient(colors: [.white.opacity(isDark ? 0.06 : 0.24), .clear],
+                                       startPoint: .topLeading, endPoint: .center)))
+                .padding(paperInset)
+                .shadow(color: .black.opacity(isDark ? 0.34 : 0.18), radius: 5, y: 3)
+
+            // 3) 종이를 덮는 더 큰 투명 리퀴드 글래스 (진짜 OS 굴절·블러)
+            Color.clear
+                .glassEffect(.clear.interactive(), in: cardShape)
+
+            // 4) 내용(텍스트)은 유리 위에 또렷하게 — 종이 영역 안쪽에 정렬
+            content()
+                .padding(paperInset)
+
+            // 5) 두꺼운 유리 가장자리 베벨 (밝은 좌상단 → 어두운 우하단)
+            cardShape
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            .white.opacity(isDark ? 0.55 : 0.95),
+                            .white.opacity(0.10),
+                            tint.opacity(0.30),
+                            .black.opacity(isDark ? 0.32 : 0.14)
+                        ],
+                        startPoint: .topLeading, endPoint: .bottomTrailing),
+                    lineWidth: 1.4)
                 .allowsHitTesting(false)
-            shape
+
+            // 6) 유리 표면 좌상단 스펙큘러 시트 (빛 반사) — screen 블렌드로 밝게
+            cardShape
                 .fill(
                     LinearGradient(
                         colors: [
-                            .white.opacity(isDark ? 0.05 : 0.11),
-                            .clear,
-                            .white.opacity(isDark ? 0.02 : 0.05)
+                            .white.opacity(isDark ? 0.26 : 0.42),
+                            .white.opacity(0.05),
+                            .clear
                         ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing))
+                        startPoint: .topLeading, endPoint: .center))
+                .blendMode(.screen)
                 .allowsHitTesting(false)
-            LiquidGlassOpticsLayer(
-                tint: tint,
-                cornerRadius: cornerRadius,
-                bezelWidth: glassPadding + 2,
-                strength: 1,
-                touchPoint: touchPoint)
+
+            // 7) 빛을 따라 도는 동적 스펙큘러 림 (터치 반응)
+            LiquidGlassOpticsLayer(tint: tint, cornerRadius: cornerRadius,
+                                   bezelWidth: 8, strength: 1, touchPoint: touchPoint)
                 .allowsHitTesting(false)
         }
-        .clipShape(shape)
+        .compositingGroup()
+        .shadow(color: .black.opacity(isDark ? 0.20 : 0.08), radius: 9, y: 5)
+        .shadow(color: tint.opacity(isDark ? 0.16 : 0.12), radius: 14, y: 7)
     }
 }
 
-/// 투명 유리 카드: 잉크를 유리 '아래'에 깔고 무색 .clear 유리로 덮는다.
-/// 유리에 tint를 입히지 않는다 — 색은 굴절로만 비친다 (스펙 §8).
+/// 같은 '종이+유리' 문법을 작은 inset 으로 쓰는 변형 (AI 제안 박스 등).
 struct InkGlassCard<Content: View>: View {
     let tint: Color
-    var cornerRadius: CGFloat = 24
+    var cornerRadius: CGFloat = 18
     @ViewBuilder var content: () -> Content
 
     var body: some View {
-        ClearGlassCard(tint: tint, cornerRadius: cornerRadius, glassPadding: 4) {
+        ClearGlassCard(tint: tint, cornerRadius: cornerRadius, paperInset: 6) {
             content()
         }
     }
