@@ -9,27 +9,24 @@ struct AmbientBackground: View {
     var body: some View {
         ZStack {
             Color(.systemBackground)
+            // 4 사분면 색이 화면 네 구역에서 번지는 컬러 풍경 — 유리가 굴절·블러할 배경
+            RadialGradient(
+                colors: [Quadrant.q1.tint.opacity((colorScheme == .dark ? 0.60 : 0.50) * intensity), .clear],
+                center: UnitPoint(x: 0.22, y: 0.24), startRadius: 0, endRadius: 460)
+            RadialGradient(
+                colors: [Quadrant.q2.tint.opacity((colorScheme == .dark ? 0.60 : 0.50) * intensity), .clear],
+                center: UnitPoint(x: 0.80, y: 0.24), startRadius: 0, endRadius: 460)
+            RadialGradient(
+                colors: [Quadrant.q3.tint.opacity((colorScheme == .dark ? 0.58 : 0.48) * intensity), .clear],
+                center: UnitPoint(x: 0.22, y: 0.66), startRadius: 0, endRadius: 460)
+            RadialGradient(
+                colors: [Quadrant.q4.tint.opacity((colorScheme == .dark ? 0.42 : 0.34) * intensity), .clear],
+                center: UnitPoint(x: 0.80, y: 0.66), startRadius: 0, endRadius: 460)
             LinearGradient(
                 colors: colorScheme == .dark
-                    ? [Color.white.opacity(0.04 * intensity), Color.gray.opacity(0.03 * intensity), .clear]
-                    : [Color.white.opacity(0.98 * intensity), Color.gray.opacity(0.025 * intensity), .clear],
+                    ? [Color.white.opacity(0.03 * intensity), .clear]
+                    : [Color.white.opacity(0.20 * intensity), .clear],
                 startPoint: .top, endPoint: .center)
-            RadialGradient(
-                colors: [
-                    Color.gray.opacity((colorScheme == .dark ? 0.06 : 0.025) * intensity),
-                    .clear
-                ],
-                center: .bottomLeading,
-                startRadius: 12,
-                endRadius: 420)
-            RadialGradient(
-                colors: [
-                    Color.gray.opacity((colorScheme == .dark ? 0.05 : 0.02) * intensity),
-                    .clear
-                ],
-                center: .topTrailing,
-                startRadius: 24,
-                endRadius: 460)
         }
         .ignoresSafeArea()
     }
@@ -275,9 +272,20 @@ struct ClearGlassCard<Content: View>: View {
                 .padding(paperInset)
                 .allowsHitTesting(false)
 
-            // 3) 종이를 덮는 더 큰 투명 리퀴드 글래스 (진짜 OS 굴절·블러)
+            // 3) 종이를 덮는 더 큰 리퀴드 글래스 (.regular = 프로스트, 배경을 실제 블러·굴절)
             Color.clear
-                .glassEffect(.clear.interactive(), in: cardShape)
+                .glassEffect(.regular.interactive(), in: cardShape)
+
+            // 3.5) 프로스트가 빼앗은 채도를 되살리는 옅은 색 워시 (특히 라이트 모드)
+            cardShape
+                .fill(
+                    LinearGradient(
+                        colors: [
+                            tint.opacity(isDark ? 0.20 : 0.30),
+                            tint.opacity(isDark ? 0.08 : 0.14)
+                        ],
+                        startPoint: .top, endPoint: .bottom))
+                .allowsHitTesting(false)
 
             // 4) 내용(텍스트)은 유리 위에 또렷하게 — 종이 영역 안쪽에 정렬
             content()
@@ -350,16 +358,28 @@ struct InkGlassCard<Content: View>: View {
 /// 유리 표면에 새겨진(letterpress) 음각 글자 — 위쪽 어두운 가장자리 + 아래쪽 밝은
 /// 가장자리로 '파인' 느낌. 유리 안 색종이 위에서 또렷하게 읽힌다.
 struct EngravedGlassText: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
     var strong: Bool = false  // 제목처럼 강조할 때
 
     func body(content: Content) -> some View {
-        content
-            .foregroundStyle(
-                LinearGradient(
-                    colors: [.white, .white.opacity(0.78)],
-                    startPoint: .top, endPoint: .bottom))
-            .shadow(color: .black.opacity(strong ? 0.55 : 0.4), radius: 0.5, x: 0, y: -0.7)
-            .shadow(color: .white.opacity(strong ? 0.65 : 0.5), radius: 0.6, x: 0, y: 0.8)
+        let isDark = colorScheme == .dark
+        if isDark {
+            // 어두운 프로스트 위: 흰 음각 글자
+            content
+                .foregroundStyle(
+                    LinearGradient(colors: [.white, .white.opacity(0.78)],
+                                   startPoint: .top, endPoint: .bottom))
+                .shadow(color: .black.opacity(strong ? 0.55 : 0.4), radius: 0.5, x: 0, y: -0.7)
+                .shadow(color: .white.opacity(strong ? 0.55 : 0.4), radius: 0.6, x: 0, y: 0.8)
+        } else {
+            // 밝은 프로스트 위: 어두운 음각 글자 (위 밝은 하이라이트로 '파인' 느낌)
+            content
+                .foregroundStyle(
+                    LinearGradient(colors: [.black.opacity(0.74), .black.opacity(0.56)],
+                                   startPoint: .top, endPoint: .bottom))
+                .shadow(color: .white.opacity(strong ? 0.9 : 0.7), radius: 0.5, x: 0, y: 0.8)
+                .shadow(color: .black.opacity(0.18), radius: 0.5, x: 0, y: -0.5)
+        }
     }
 }
 
