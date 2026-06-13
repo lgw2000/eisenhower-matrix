@@ -264,6 +264,17 @@ struct ClearGlassCard<Content: View>: View {
                 .padding(paperInset)
                 .shadow(color: .black.opacity(isDark ? 0.34 : 0.18), radius: 5, y: 3)
 
+            // 2.5) 종이 가장자리 굴절 링 — 유리가 종이 경계를 굴절시켜 밝게 빛나는 테두리
+            paperShape
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [.white.opacity(isDark ? 0.45 : 0.85), .white.opacity(0.12)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing),
+                    lineWidth: 1.5)
+                .blur(radius: 0.8)
+                .padding(paperInset)
+                .allowsHitTesting(false)
+
             // 3) 종이를 덮는 더 큰 투명 리퀴드 글래스 (진짜 OS 굴절·블러)
             Color.clear
                 .glassEffect(.clear.interactive(), in: cardShape)
@@ -291,12 +302,25 @@ struct ClearGlassCard<Content: View>: View {
                 .fill(
                     LinearGradient(
                         colors: [
-                            .white.opacity(isDark ? 0.26 : 0.42),
-                            .white.opacity(0.05),
+                            .white.opacity(isDark ? 0.40 : 0.60),
+                            .white.opacity(0.08),
                             .clear
                         ],
                         startPoint: .topLeading, endPoint: .center))
                 .blendMode(.screen)
+                .allowsHitTesting(false)
+
+            // 6b) 상단 곡면 하이라이트 라인 — 유리 윗면이 빛을 받는 얇고 밝은 띠
+            cardShape
+                .inset(by: 1.5)
+                .trim(from: 0.0, to: 0.5)
+                .stroke(
+                    LinearGradient(
+                        colors: [.white.opacity(isDark ? 0.7 : 0.95), .white.opacity(0)],
+                        startPoint: .leading, endPoint: .trailing),
+                    style: StrokeStyle(lineWidth: 1.2, lineCap: .round))
+                .rotationEffect(.degrees(180))
+                .blur(radius: 0.4)
                 .allowsHitTesting(false)
 
             // 7) 빛을 따라 도는 동적 스펙큘러 림 (터치 반응)
@@ -320,5 +344,28 @@ struct InkGlassCard<Content: View>: View {
         ClearGlassCard(tint: tint, cornerRadius: cornerRadius, paperInset: 6) {
             content()
         }
+    }
+}
+
+/// 유리 표면에 새겨진(letterpress) 음각 글자 — 위쪽 어두운 가장자리 + 아래쪽 밝은
+/// 가장자리로 '파인' 느낌. 유리 안 색종이 위에서 또렷하게 읽힌다.
+struct EngravedGlassText: ViewModifier {
+    var strong: Bool = false  // 제목처럼 강조할 때
+
+    func body(content: Content) -> some View {
+        content
+            .foregroundStyle(
+                LinearGradient(
+                    colors: [.white, .white.opacity(0.78)],
+                    startPoint: .top, endPoint: .bottom))
+            .shadow(color: .black.opacity(strong ? 0.55 : 0.4), radius: 0.5, x: 0, y: -0.7)
+            .shadow(color: .white.opacity(strong ? 0.65 : 0.5), radius: 0.6, x: 0, y: 0.8)
+    }
+}
+
+extension View {
+    /// 유리에 새겨진 듯한 음각 글자 효과.
+    func engravedOnGlass(strong: Bool = false) -> some View {
+        modifier(EngravedGlassText(strong: strong))
     }
 }

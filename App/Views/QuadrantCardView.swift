@@ -19,18 +19,15 @@ struct QuadrantCardView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(quadrant.name)
                         .font(.headline)
-                        .foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
+                        .engravedOnGlass(strong: true)
                     Spacer()
                     Text("\(items.count)")
                         .font(.subheadline.bold())
-                        .foregroundStyle(.white.opacity(0.9))
-                        .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
+                        .engravedOnGlass(strong: true)
                 }
                 Text(quadrant.subtitle)
                     .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.85))
-                    .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
+                    .engravedOnGlass()
                 Divider()
                     .padding(.top, 2)
                 ForEach(items.prefix(4)) { item in
@@ -39,8 +36,8 @@ struct QuadrantCardView: View {
                 if items.isEmpty {
                     Text("비어 있음")
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.72))
-                        .shadow(color: .black.opacity(0.18), radius: 1, y: 1)
+                        .engravedOnGlass()
+                        .opacity(0.85)
                 }
                 Spacer(minLength: 0)
             }
