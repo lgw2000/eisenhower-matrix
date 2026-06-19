@@ -12,7 +12,7 @@
 
 ## 공통 사항
 
-- 작업 디렉토리: `/Users/igeon-u/Documents/아이젠아워매트릭스앱`, 브랜치 `feat/nudge-features`
+- 작업 디렉토리: `/Users/USER/Documents/아이젠아워매트릭스앱`, 브랜치 `feat/nudge-features`
 - 모든 명령에 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` prefix
 - **시뮬레이터가 바뀐다**: 이번 단계부터 **iPhone 17 Pro (iOS 26.4)** 사용 —
   `-destination 'platform=iOS Simulator,id=CB468BB4-FAF0-4A19-A5AB-82DB4BA79BFF'`
@@ -359,7 +359,7 @@ git commit -m "feat: Liquid Glass 디자인 — 유리 슬래브 안의 종이 (
 SIM=CB468BB4-FAF0-4A19-A5AB-82DB4BA79BFF
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl boot $SIM 2>/dev/null || true
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl install $SIM build/Build/Products/Debug-iphonesimulator/EisenhowerMatrix.app
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch $SIM com.gunwoo.eisenhower
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch $SIM com.example.eisenhower
 sleep 6
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl io $SIM screenshot /tmp/glass-light.png
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl ui $SIM appearance dark

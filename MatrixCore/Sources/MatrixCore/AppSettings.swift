@@ -5,6 +5,12 @@ public enum SettingsKeys {
     public static let llmModeEnabled = "llmModeEnabled"
     public static let ollamaBaseURL = "ollamaBaseURL"
     public static let ollamaModel = "ollamaModel"
+    public static let morningSummaryEnabled = "morningSummaryEnabled"
+    public static let morningSummaryHour = "morningSummaryHour"
+    public static let weeklyReviewEnabled = "weeklyReviewEnabled"
+    public static let onboardingDone = "onboardingDone"
+    public static let autoPromoteEnabled = "autoPromoteEnabled"
+    public static let autoArchiveEnabled = "autoArchiveEnabled"
 }
 
 public struct AppSettings {
@@ -38,5 +44,20 @@ public struct AppSettings {
     public var ollamaModel: String {
         get { defaults.string(forKey: SettingsKeys.ollamaModel) ?? "" }
         nonmutating set { defaults.set(newValue, forKey: SettingsKeys.ollamaModel) }
+    }
+
+    /// 매일 아침 요약 알림 사용 여부.
+    public var morningSummaryEnabled: Bool {
+        get { defaults.bool(forKey: SettingsKeys.morningSummaryEnabled) }
+        nonmutating set { defaults.set(newValue, forKey: SettingsKeys.morningSummaryEnabled) }
+    }
+
+    /// 아침 요약 시각(시). 미설정이면 오전 8시.
+    public var morningSummaryHour: Int {
+        get {
+            let h = defaults.integer(forKey: SettingsKeys.morningSummaryHour)
+            return (6...11).contains(h) ? h : 8
+        }
+        nonmutating set { defaults.set(newValue, forKey: SettingsKeys.morningSummaryHour) }
     }
 }

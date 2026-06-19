@@ -24,6 +24,9 @@ struct QuadrantDetailView: View {
                 ForEach(pending) { item in
                     TodoListRow(item: item) { editing = $0 }
                 }
+                .onMove { source, destination in
+                    try? store.reorder(pending, fromOffsets: source, toOffset: destination)
+                }
             }
             if !done.isEmpty {
                 Section("완료 \(done.count)") {
@@ -35,9 +38,13 @@ struct QuadrantDetailView: View {
         }
         .scrollContentBackground(.hidden)
         .background(AmbientBackground(intensity: 0.6))
+        .undoToast()
         .navigationTitle("\(quadrant.name) — \(quadrant.subtitle)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                EditButton()   // 편집 모드에서 드래그로 순서 변경 (평소 꾹누름은 고정 메뉴)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     showingAdd = true

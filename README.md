@@ -28,7 +28,7 @@ open EisenhowerMatrix.xcodeproj
 ### 실기기 설치
 
 1. Xcode에서 두 타겟(EisenhowerMatrix, MatrixWidget)의 Signing & Capabilities에 본인 개발 팀 지정
-2. App Group `group.com.gunwoo.eisenhower`가 본인 팀에서 사용 불가하면 식별자를 바꾸고 `MatrixCore/Sources/MatrixCore/AppGroup.swift`의 `AppGroup.id`도 동일하게 수정
+2. App Group `group.com.example.eisenhower`가 본인 팀에서 사용 불가하면 식별자를 바꾸고 `MatrixCore/Sources/MatrixCore/AppGroup.swift`의 `AppGroup.id`도 동일하게 수정
 3. 시뮬레이터 비서명 빌드에서는 App Group이 없어 로컬 저장소로 폴백한다(위젯과 데이터 비공유, os_log fault로 진단 가능). 실기기 서명 빌드에서는 정상 공유.
 
 ## Ollama (LLM 모드) 설정

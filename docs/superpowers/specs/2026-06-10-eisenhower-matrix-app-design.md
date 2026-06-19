@@ -29,11 +29,11 @@ XcodeGen(`project.yml`)으로 Xcode 프로젝트를 생성한다.
 
 | 구성 요소 | 종류 | 역할 |
 |---|---|---|
-| `EisenhowerMatrix` | 앱 타겟 (`com.gunwoo.eisenhower`) | SwiftUI 앱, 설정, App Intents 노출 |
-| `MatrixWidget` | 위젯 익스텐션 타겟 (`com.gunwoo.eisenhower.widget`) | 홈/잠금화면 위젯 |
+| `EisenhowerMatrix` | 앱 타겟 (`com.example.eisenhower`) | SwiftUI 앱, 설정, App Intents 노출 |
+| `MatrixWidget` | 위젯 익스텐션 타겟 (`com.example.eisenhower.widget`) | 홈/잠금화면 위젯 |
 | `MatrixCore` | 로컬 Swift 패키지 | 데이터 모델, 저장소, Ollama 클라이언트, 설정 — 두 타겟 공유, 단위 테스트 대상 |
 
-- **App Group**: `group.com.gunwoo.eisenhower` — SwiftData 컨테이너와
+- **App Group**: `group.com.example.eisenhower` — SwiftData 컨테이너와
   UserDefaults를 앱·위젯·Siri 인텐트가 공유한다.
 - 빌드 검증은 시뮬레이터(`CODE_SIGNING_ALLOWED=NO`)로 수행한다. 실기기 설치는
   사용자가 Xcode에서 본인 개발 팀을 지정해 수행한다.

@@ -4,3 +4,8 @@ xcuserdata/
 *.xcuserstate
 MatrixCore/.build/
 MatrixCore/.swiftpm/
+
+# Agent tooling state (never publish — contains local paths & work history)
+.omc/
+**/.omc/
+.claude/

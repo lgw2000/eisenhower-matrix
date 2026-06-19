@@ -12,7 +12,7 @@
 
 ## 공통 사항
 
-- 작업 디렉토리: `/Users/igeon-u/Documents/아이젠아워매트릭스앱`, 브랜치 `feat/nudge-features` (Task 1에서 생성)
+- 작업 디렉토리: `/Users/USER/Documents/아이젠아워매트릭스앱`, 브랜치 `feat/nudge-features` (Task 1에서 생성)
 - 모든 `swift`/`xcodebuild`/`xcrun` 명령 앞에 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`
 - **패키지 테스트**: `DEVELOPER_DIR=... swift test --package-path MatrixCore` (현재 35개 통과 상태)
 - **앱 빌드**: `xcodegen generate` 후
@@ -441,7 +441,7 @@ computed 프로퍼티 추가 (`allTags` 아래):
 
 ```yaml
         CFBundleURLTypes:
-          - CFBundleURLName: com.gunwoo.eisenhower
+          - CFBundleURLName: com.example.eisenhower
             CFBundleURLSchemes:
               - eisenhower
 ```
@@ -672,7 +672,7 @@ git commit -m "feat: 토글 통합·마감 강조·검색·딥링크·알림 액
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl boot 7631C4A6-DDB6-48F0-B772-3FD75BFA92EE 2>/dev/null || true
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl install 7631C4A6-DDB6-48F0-B772-3FD75BFA92EE build/Build/Products/Debug-iphonesimulator/EisenhowerMatrix.app
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch 7631C4A6-DDB6-48F0-B772-3FD75BFA92EE com.gunwoo.eisenhower
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch 7631C4A6-DDB6-48F0-B772-3FD75BFA92EE com.example.eisenhower
 sleep 5
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl io 7631C4A6-DDB6-48F0-B772-3FD75BFA92EE screenshot /tmp/phase1-final.png
 ```

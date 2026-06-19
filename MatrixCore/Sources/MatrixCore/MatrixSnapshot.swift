@@ -7,12 +7,20 @@ public struct TodoSnapshot: Identifiable, Hashable, Sendable {
     public let title: String
     public let quadrant: Quadrant
     public let dueDate: Date?
+    public let isPinned: Bool
+    public let isRecurring: Bool
+    public let subtaskTotal: Int
+    public let subtaskDone: Int
 
     public init(item: TodoItem) {
         self.id = item.id
         self.title = item.title
         self.quadrant = item.quadrant
         self.dueDate = item.dueDate
+        self.isPinned = item.pinnedAt != nil
+        self.isRecurring = item.recurrence != .none
+        self.subtaskTotal = item.subtasks.count
+        self.subtaskDone = item.subtasks.filter(\.isDone).count
     }
 }
 

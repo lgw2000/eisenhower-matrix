@@ -311,6 +311,12 @@ struct MediumMatrixView: View {
                                 .foregroundStyle(q.tint)
                                 .accessibilityLabel("완료: \(first.title)")
                                 Text(first.title).font(.caption2).lineLimit(1)
+                                if first.isPinned {
+                                    Image(systemName: "pin.fill").font(.system(size: 8)).foregroundStyle(.secondary)
+                                }
+                                if first.isRecurring {
+                                    Image(systemName: "repeat").font(.system(size: 8)).foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }
@@ -371,6 +377,16 @@ struct LargeMatrixView: View {
                             .foregroundStyle(q.tint)
                             .accessibilityLabel("완료: \(item.title)")
                             Text(item.title).font(.caption2).lineLimit(1)
+                            if item.isPinned {
+                                Image(systemName: "pin.fill").font(.system(size: 8)).foregroundStyle(.secondary)
+                            }
+                            if item.isRecurring {
+                                Image(systemName: "repeat").font(.system(size: 8)).foregroundStyle(.secondary)
+                            }
+                            if item.subtaskTotal > 0 {
+                                Text("\(item.subtaskDone)/\(item.subtaskTotal)")
+                                    .font(.system(size: 8)).foregroundStyle(.secondary)
+                            }
                         }
                     }
                     if snapshot.top(for: q).isEmpty {

@@ -10,7 +10,7 @@
 
 ## 공통 사항
 
-- 디렉토리/브랜치: `/Users/igeon-u/Documents/아이젠아워매트릭스앱`, `feat/nudge-features`
+- 디렉토리/브랜치: `/Users/USER/Documents/아이젠아워매트릭스앱`, `feat/nudge-features`
 - 명령 prefix `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, 빌드 전 `xcodegen generate`
 - 빌드 destination: `platform=iOS Simulator,id=CB468BB4-FAF0-4A19-A5AB-82DB4BA79BFF` (iPhone 17 Pro, iOS 26.4)
 - 패키지 테스트 45개 회귀 확인
@@ -306,7 +306,7 @@ git commit -m "feat: 잉크 언더 글래스 r2 — 무색 유리 아래 채도 
 SIM=CB468BB4-FAF0-4A19-A5AB-82DB4BA79BFF
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl boot $SIM 2>/dev/null || true
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl install $SIM build/Build/Products/Debug-iphonesimulator/EisenhowerMatrix.app
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch $SIM com.gunwoo.eisenhower
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch $SIM com.example.eisenhower
 sleep 6
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl io $SIM screenshot /tmp/ink-light.png
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl ui $SIM appearance dark

@@ -21,9 +21,13 @@ struct ToggleTodoIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         guard let uuid = UUID(uuidString: todoID) else { return .result() }
         let store = TodoStore(container: try TodoStore.makeContainer())
-        if let item = try store.toggleDone(id: uuid), item.isDone {
-            UNUserNotificationCenter.current()
-                .removePendingNotificationRequests(withIdentifiers: [uuid.uuidString])
+        guard let item = store.todo(id: uuid) else { return .result() }
+        // 앱과 동일하게: 반복 일정은 완료 대신 다음 회차로 굴린다.
+        let completed = try store.completeOrAdvance(item)
+        if completed {
+            NotificationScheduler.cancel(id: uuid)
+        } else if item.recurrence != .none, let reminder = item.reminderDate, reminder > .now {
+            NotificationScheduler.schedule(id: uuid, title: item.title, date: reminder, reason: item.llmReason)
         }
         return .result()
     }

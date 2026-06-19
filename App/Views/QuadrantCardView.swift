@@ -3,41 +3,40 @@ import MatrixCore
 
 struct QuadrantCardView: View {
     @Environment(TodoStore.self) private var store
-    @State private var touchPoint: CGPoint?
-    @State private var joystickOffset: CGSize = .zero
-    @State private var cardSize: CGSize = .zero
+    @Environment(\.colorScheme) private var scheme
+    @State private var isTargeted = false
     let quadrant: Quadrant
     let items: [TodoItem]  // 미완료, 정렬 완료
     var onOpen: (Quadrant) -> Void = { _ in }
-
-    private let joystickTravel: CGFloat = 13
-    private let joystickTilt: Double = 3.4
+    var onAdd: (Quadrant) -> Void = { _ in }
 
     var body: some View {
-        ClearGlassCard(tint: quadrant.tint, touchPoint: touchPoint) {
+        QuadrantCard(tint: quadrant.tint, isTargeted: isTargeted) {
             VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .firstTextBaseline) {
+                HStack(alignment: .firstTextBaseline, spacing: 7) {
+                    Circle()
+                        .fill(quadrant.tint)
+                        .frame(width: 8, height: 8)
                     Text(quadrant.name)
                         .font(.headline)
-                        .engravedOnGlass(strong: true)
+                        .foregroundStyle(ClaudePalette.ink(scheme))
                     Spacer()
                     Text("\(items.count)")
-                        .font(.subheadline.bold())
-                        .engravedOnGlass(strong: true)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(quadrant.tint)
                 }
                 Text(quadrant.subtitle)
                     .font(.caption2)
-                    .engravedOnGlass()
+                    .foregroundStyle(ClaudePalette.secondaryInk(scheme))
                 Divider()
                     .padding(.top, 2)
                 ForEach(items.prefix(4)) { item in
                     TodoRowCompact(item: item)
                 }
                 if items.isEmpty {
-                    Text("비어 있음")
+                    Label("탭하여 추가", systemImage: "plus.circle")
                         .font(.caption)
-                        .engravedOnGlass()
-                        .opacity(0.85)
+                        .foregroundStyle(ClaudePalette.secondaryInk(scheme))
                 }
                 Spacer(minLength: 0)
             }
@@ -45,68 +44,27 @@ struct QuadrantCardView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background {
-            GeometryReader { proxy in
-                Color.clear
-                    .onAppear { cardSize = proxy.size }
-                    .onChange(of: proxy.size) { _, newSize in
-                        cardSize = newSize
-                    }
-            }
-        }
-        .scaleEffect(touchPoint == nil ? 1 : 1.012)
-        .rotation3DEffect(
-            .degrees(Double(-joystickOffset.height / joystickTravel) * joystickTilt),
-            axis: (x: 1, y: 0, z: 0))
-        .rotation3DEffect(
-            .degrees(Double(joystickOffset.width / joystickTravel) * joystickTilt),
-            axis: (x: 0, y: 1, z: 0))
-        .offset(joystickOffset)
-        .zIndex(touchPoint == nil ? 0 : 1)
         .contentShape(Rectangle())
-        .gesture(
-            DragGesture(minimumDistance: 0, coordinateSpace: .local)
-                .onChanged { value in
-                    touchPoint = value.location
-                    joystickOffset = joystickOffset(for: value.location, in: cardSize)
-                }
-                .onEnded { value in
-                    let distance = hypot(value.translation.width, value.translation.height)
-                    withAnimation(.spring(response: 0.26, dampingFraction: 0.72)) {
-                        touchPoint = nil
-                        joystickOffset = .zero
-                    }
-                    if distance < 8 { onOpen(quadrant) }
-                })
-        .animation(.interactiveSpring(response: 0.18, dampingFraction: 0.74), value: joystickOffset)
-        .animation(.snappy(duration: 0.12), value: touchPoint == nil)
-        .dropDestination(for: String.self) { ids, _ in
-            var moved = false
-            for idString in ids {
-                guard let id = UUID(uuidString: idString),
-                      let item = store.todo(id: id),
-                      item.quadrant != quadrant else { continue }
-                try? store.move(item, to: quadrant)
-                moved = true
-            }
-            return moved
+        .onTapGesture {
+            // 빈 사분면을 누르면 그 사분면으로 바로 추가, 항목이 있으면 상세 열기
+            if items.isEmpty { onAdd(quadrant) } else { onOpen(quadrant) }
         }
-    }
-
-    private func joystickOffset(for location: CGPoint, in size: CGSize) -> CGSize {
-        guard size.width > 0, size.height > 0 else { return .zero }
-
-        let halfWidth = max(1, size.width / 2)
-        let halfHeight = max(1, size.height / 2)
-        let x = (location.x - halfWidth) / halfWidth
-        let y = (location.y - halfHeight) / halfHeight
-        let distance = hypot(x, y)
-        guard distance > 0 else { return .zero }
-
-        let softenedDistance = sin(min(1, distance) * .pi / 2) * joystickTravel
-        return CGSize(
-            width: x / distance * softenedDistance,
-            height: y / distance * softenedDistance)
+        .dropDestination(for: String.self) { ids, _ in
+            let uuids = ids.compactMap { UUID(uuidString: $0) }
+            guard !uuids.isEmpty else { return false }
+            // 드롭 트랜잭션이 끝난 뒤에 데이터를 변경한다. 드래그 세션 종료와 @Query 갱신이
+            // 같은 런루프에서 겹치며 발생하던 멈춤(프리즈)을 방지.
+            Task { @MainActor in
+                var moved = false
+                for id in uuids {
+                    guard let item = store.todo(id: id), item.quadrant != quadrant else { continue }
+                    try? store.move(item, to: quadrant)
+                    moved = true
+                }
+                if moved { Haptics.move() }
+            }
+            return true
+        } isTargeted: { isTargeted = $0 }
     }
 }
 
@@ -115,24 +73,47 @@ struct TodoRowCompact: View {
     let item: TodoItem
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 7) {
             Button {
                 TodoActions.toggle(item, store: store)
             } label: {
                 Image(systemName: item.isDone ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
                     .foregroundStyle(item.quadrant.tint)
             }
             .buttonStyle(.borderless)
+            .accessibilityLabel(item.isDone ? "완료 취소" : "완료")
+            if item.pinnedAt != nil {
+                Image(systemName: "pin.fill")
+                    .font(.caption)
+                    .foregroundStyle(ClaudePalette.accent)
+            }
             Text(item.title)
-                .font(.caption)
+                .font(.body)
                 .strikethrough(item.isDone)
                 .lineLimit(1)
+            if item.recurrence != .none {
+                Image(systemName: "repeat")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if let p = item.subtaskProgress {
+                Text("\(p.done)/\(p.total)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             if item.isOverdue() {
                 Image(systemName: "exclamationmark.circle.fill")
-                    .font(.caption2)
+                    .font(.callout)
                     .foregroundStyle(.red)
             }
+            Spacer(minLength: 0)
         }
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())   // 행 전체 폭을 꾹누르기·드래그 영역으로
+        // 롱프레스로 들어올릴 때·드래그 미리보기를 사각형 대신 둥근 모서리(곡면)로
+        .contentShape(.dragPreview, RoundedRectangle(cornerRadius: 16, style: .continuous))
         .draggable(item.id.uuidString)
     }
 }

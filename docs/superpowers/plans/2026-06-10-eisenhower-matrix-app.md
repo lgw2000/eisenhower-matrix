@@ -4,7 +4,7 @@
 
 **Goal:** 홈/잠금화면 위젯, Siri(App Intents), 원격 Ollama LLM 사분면 분류를 갖춘 아이젠하워 매트릭스 iOS 앱 (스펙: `docs/superpowers/specs/2026-06-10-eisenhower-matrix-app-design.md`)
 
-**Architecture:** 로컬 Swift 패키지 `MatrixCore`(SwiftData 모델·저장소·Ollama 클라이언트·설정)를 앱 타겟과 위젯 익스텐션이 공유한다. App Group `group.com.gunwoo.eisenhower`로 데이터를 공유하고, XcodeGen으로 프로젝트를 생성한다. 핵심 로직은 전부 MatrixCore에 두고 `swift test`(macOS)로 TDD한다.
+**Architecture:** 로컬 Swift 패키지 `MatrixCore`(SwiftData 모델·저장소·Ollama 클라이언트·설정)를 앱 타겟과 위젯 익스텐션이 공유한다. App Group `group.com.example.eisenhower`로 데이터를 공유하고, XcodeGen으로 프로젝트를 생성한다. 핵심 로직은 전부 MatrixCore에 두고 `swift test`(macOS)로 TDD한다.
 
 **Tech Stack:** Swift / SwiftUI / SwiftData / WidgetKit / AppIntents / UserNotifications / Swift Testing / XcodeGen
 
@@ -12,7 +12,7 @@
 
 ## 공통 사항 (모든 태스크에 적용)
 
-- 작업 디렉토리: `/Users/igeon-u/Documents/아이젠아워매트릭스앱`
+- 작업 디렉토리: `/Users/USER/Documents/아이젠아워매트릭스앱`
 - 이 머신의 활성 개발자 디렉토리가 CommandLineTools라서 **모든** `swift` / `xcodebuild` / `xcrun` 명령 앞에 반드시 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`를 붙인다.
 - 패키지 테스트 실행 명령 (이하 "**패키지 테스트**"로 지칭):
   ```bash
@@ -191,7 +191,7 @@ struct QuadrantTests {
 import Foundation
 
 public enum AppGroup {
-    public static let id = "group.com.gunwoo.eisenhower"
+    public static let id = "group.com.example.eisenhower"
 }
 ```
 
@@ -1329,12 +1329,12 @@ targets:
       - target: MatrixWidget
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.gunwoo.eisenhower
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.eisenhower
     entitlements:
       path: App/EisenhowerMatrix.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.gunwoo.eisenhower
+          - group.com.example.eisenhower
     info:
       path: App/Info.plist
       properties:
@@ -1352,12 +1352,12 @@ targets:
       - package: MatrixCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.gunwoo.eisenhower.widget
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.eisenhower.widget
     entitlements:
       path: Widget/MatrixWidget.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.gunwoo.eisenhower
+          - group.com.example.eisenhower
     info:
       path: Widget/Info.plist
       properties:
@@ -2105,7 +2105,7 @@ struct SettingsView: View {
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl boot "iPhone 16 Pro" || true
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/EisenhowerMatrix.app
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch booted com.gunwoo.eisenhower
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch booted com.example.eisenhower
 sleep 3
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl io booted screenshot /tmp/matrix-main.png
 ```
@@ -2632,7 +2632,7 @@ rm -rf build
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl boot "iPhone 16 Pro" || true
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/EisenhowerMatrix.app
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch booted com.gunwoo.eisenhower
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl launch booted com.example.eisenhower
 sleep 3
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun simctl io booted screenshot /tmp/matrix-final.png
 ```
@@ -2660,7 +2660,7 @@ xcodegen generate
 open EisenhowerMatrix.xcodeproj
 ```
 실기기 설치: Xcode에서 Signing & Capabilities에 본인 팀을 지정하고
-App Group(`group.com.gunwoo.eisenhower`)을 본인 팀 형식에 맞게 바꾼다.
+App Group(`group.com.example.eisenhower`)을 본인 팀 형식에 맞게 바꾼다.
 
 ## Ollama 설정
 앱 설정 화면에서 서버 URL(예: `http://192.168.0.10:11434`)과 모델명을 입력하고

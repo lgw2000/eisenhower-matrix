@@ -4,7 +4,7 @@ import SwiftUI
 
 struct GetTodosIntent: AppIntent {
     static let title: LocalizedStringResource = "할 일 보기"
-    static let description = IntentDescription("아이젠하워 매트릭스의 미완료 할 일을 알려줍니다.")
+    static let description = IntentDescription("D.Matrix의 미완료 할 일을 알려줍니다.")
 
     @Parameter(title: "사분면")
     var quadrant: QuadrantAppEnum?

@@ -2,6 +2,11 @@ import MatrixCore
 import SwiftUI
 import UserNotifications
 
+extension Notification.Name {
+    /// 주간 리뷰 알림 등에서 리뷰 화면을 열도록 알리는 내부 이벤트.
+    static let openReview = Notification.Name("openReview")
+}
+
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
@@ -22,6 +27,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
         let userInfo = response.notification.request.content.userInfo
         let actionID = response.actionIdentifier
+        // 주간 리뷰 등 라우팅 알림 → 리뷰 화면 열기 (todoID 없음)
+        if userInfo["route"] as? String == "review" {
+            NotificationCenter.default.post(name: .openReview, object: nil)
+            completionHandler()
+            return
+        }
         Task { @MainActor in
             defer { completionHandler() }
             guard let idString = userInfo["todoID"] as? String,
@@ -33,9 +44,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                 if let item = store.todo(id: id), !item.isDone {
                     TodoActions.toggle(item, store: store)
                 }
-            case NotificationScheduler.snoozeAction:
+            case NotificationScheduler.snooze10Action,
+                 NotificationScheduler.snoozeAction,
+                 NotificationScheduler.snoozeTomorrowAction:
                 if let item = store.todo(id: id), !item.isDone {
-                    let snoozed = Date.now.addingTimeInterval(3600)
+                    let snoozed = NotificationScheduler.snoozeDate(for: actionID)
                     item.reminderDate = snoozed
                     try? store.save()
                     NotificationScheduler.schedule(id: id, title: item.title,

@@ -15,6 +15,15 @@ struct TodoEditorSheet: View {
     @State private var hasReminder: Bool
     @State private var reminderDate: Date
     @State private var tagsText: String
+    @State private var recurrence: Recurrence
+    @State private var recurrenceInterval: Int
+    @State private var hasRecurrenceEnd: Bool
+    @State private var recurrenceEndDate: Date
+    @State private var subtasks: [Subtask]
+    @State private var newSubtask = ""
+    @State private var delegatee: String
+    @State private var hasFollowUp: Bool
+    @State private var followUpDate: Date
     @State private var suggestion: QuadrantSuggestion?
     @State private var isClassifying = false
     @State private var errorMessage: String?
@@ -32,6 +41,16 @@ struct TodoEditorSheet: View {
         _hasReminder = State(initialValue: existing?.reminderDate != nil)
         _reminderDate = State(initialValue: existing?.reminderDate ?? .now)
         _tagsText = State(initialValue: existing?.tags.joined(separator: ", ") ?? "")
+        _recurrence = State(initialValue: existing?.recurrence ?? .none)
+        _recurrenceInterval = State(initialValue: max(1, existing?.recurrenceInterval ?? 1))
+        _hasRecurrenceEnd = State(initialValue: existing?.recurrenceEndDate != nil)
+        _recurrenceEndDate = State(initialValue: existing?.recurrenceEndDate
+                                   ?? Calendar.current.date(byAdding: .month, value: 3, to: .now) ?? .now)
+        _subtasks = State(initialValue: existing?.subtasks ?? [])
+        _delegatee = State(initialValue: existing?.delegatee ?? "")
+        _hasFollowUp = State(initialValue: existing?.followUpDate != nil)
+        _followUpDate = State(initialValue: existing?.followUpDate
+                              ?? Calendar.current.date(byAdding: .day, value: 3, to: .now) ?? .now)
     }
 
     var body: some View {
@@ -47,6 +66,19 @@ struct TodoEditorSheet: View {
                         aiSuggestionSection
                     }
                 }
+                if quadrant == .q3 {
+                    Section {
+                        TextField("위임 대상 (누구에게)", text: $delegatee)
+                        Toggle("팔로업 알림", isOn: $hasFollowUp.animation())
+                        if hasFollowUp {
+                            DatePicker("확인 시각", selection: $followUpDate)
+                        }
+                    } header: {
+                        Text("위임")
+                    } footer: {
+                        Text("‘위임’은 긴급하지만 내가 안 해도 되는 일. 누구에게 맡겼는지와 확인할 시점을 적어두세요.")
+                    }
+                }
                 Section("일정") {
                     Toggle("마감일", isOn: $hasDue.animation())
                     if hasDue {
@@ -60,6 +92,50 @@ struct TodoEditorSheet: View {
                             Text("알림 권한이 꺼져 있어요. 설정 > 알림에서 허용해 주세요.")
                                 .font(.caption2)
                                 .foregroundStyle(.orange)
+                        }
+                    }
+                    if hasDue {
+                        reminderLeadChips
+                    }
+                }
+                Section("반복") {
+                    Picker("반복", selection: $recurrence.animation()) {
+                        ForEach(Recurrence.allCases, id: \.self) { r in
+                            Text(r.label).tag(r)
+                        }
+                    }
+                    if recurrence != .none {
+                        Stepper(value: $recurrenceInterval, in: 1...30) {
+                            Text("간격: \(recurrenceInterval)\(recurrence.unitWord)마다")
+                        }
+                        Toggle("반복 종료일", isOn: $hasRecurrenceEnd.animation())
+                        if hasRecurrenceEnd {
+                            DatePicker("종료", selection: $recurrenceEndDate, displayedComponents: [.date])
+                        }
+                    }
+                }
+                Section("하위 작업") {
+                    ForEach($subtasks) { $sub in
+                        HStack {
+                            Button {
+                                $sub.isDone.wrappedValue.toggle()
+                            } label: {
+                                Image(systemName: sub.isDone ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(quadrant.tint)
+                            }
+                            .buttonStyle(.borderless)
+                            TextField("하위 작업", text: $sub.title)
+                                .strikethrough(sub.isDone)
+                        }
+                    }
+                    .onDelete { subtasks.remove(atOffsets: $0) }
+                    HStack {
+                        Image(systemName: "plus.circle")
+                            .foregroundStyle(.secondary)
+                        TextField("하위 작업 추가", text: $newSubtask)
+                            .onSubmit(addSubtask)
+                        if !newSubtask.trimmingCharacters(in: .whitespaces).isEmpty {
+                            Button("추가", action: addSubtask)
                         }
                     }
                 }
@@ -109,26 +185,20 @@ struct TodoEditorSheet: View {
     }
 
     private func quadrantButton(_ q: Quadrant) -> some View {
-        Button {
+        let selected = quadrant == q
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return Button {
             quadrant = q
         } label: {
-            ZStack {
-                if quadrant == q {
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(LinearGradient(colors: [q.tint, q.tint.opacity(0.65)],
-                                             startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .blur(radius: 3)
-                        .padding(3)
-                }
-                VStack(spacing: 2) {
-                    Text(q.name).font(.subheadline.bold())
-                    Text(q.subtitle).font(.caption2)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .foregroundStyle(quadrant == q ? AnyShapeStyle(.white) : AnyShapeStyle(q.tint))
-                .glassEffect(.clear.interactive(), in: .rect(cornerRadius: 12))
+            VStack(spacing: 2) {
+                Text(q.name).font(.subheadline.bold())
+                Text(q.subtitle).font(.caption2)
             }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .foregroundStyle(selected ? Color.white : q.tint)
+            .background(shape.fill(selected ? q.tint : q.tint.opacity(0.10)))
+            .overlay(shape.strokeBorder(q.tint.opacity(selected ? 0 : 0.35), lineWidth: 1))
         }
         .buttonStyle(.plain)
     }
@@ -149,11 +219,11 @@ struct TodoEditorSheet: View {
             }
             .disabled(isClassifying || title.trimmingCharacters(in: .whitespaces).isEmpty)
             if let suggestion {
-                InkGlassCard(tint: suggestion.quadrant.tint, cornerRadius: 12) {
+                ClaudeCard(tint: suggestion.quadrant.tint, cornerRadius: 12) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("제안: \(suggestion.quadrant.name) (\(suggestion.quadrant.subtitle))")
                             .font(.subheadline.bold())
-                            .foregroundStyle(.white)
+                            .foregroundStyle(suggestion.quadrant.tint)
                         Text(suggestion.reason)
                             .font(.caption)
                             .foregroundStyle(.primary)
@@ -162,7 +232,7 @@ struct TodoEditorSheet: View {
                         }
                         .font(.caption.bold())
                     }
-                    .padding(10)
+                    .padding(12)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
@@ -183,6 +253,44 @@ struct TodoEditorSheet: View {
         }
     }
 
+    /// 마감일 기준 빠른 알림 설정 칩.
+    private var reminderLeadChips: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("마감 기준 알림")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                leadChip("당일 9시", daysBefore: 0)
+                leadChip("1일 전", daysBefore: 1)
+                leadChip("3일 전", daysBefore: 3)
+            }
+        }
+    }
+
+    private func leadChip(_ label: String, daysBefore: Int) -> some View {
+        Button(label) { setReminderRelativeToDue(daysBefore: daysBefore) }
+            .font(.caption)
+            .buttonStyle(.bordered)
+            .tint(quadrant.tint)
+    }
+
+    private func setReminderRelativeToDue(daysBefore: Int) {
+        let cal = Calendar.current
+        let base = cal.date(byAdding: .day, value: -daysBefore, to: dueDate) ?? dueDate
+        let at9 = cal.date(bySettingHour: 9, minute: 0, second: 0, of: base) ?? base
+        withAnimation {
+            hasReminder = true
+            reminderDate = at9
+        }
+    }
+
+    private func addSubtask() {
+        let t = newSubtask.trimmingCharacters(in: .whitespaces)
+        guard !t.isEmpty else { return }
+        subtasks.append(Subtask(title: t))
+        newSubtask = ""
+    }
+
     private func saveTapped() {
         let tags = tagsText.split(separator: ",")
             .map { $0.trimmingCharacters(in: .whitespaces) }
@@ -191,6 +299,8 @@ struct TodoEditorSheet: View {
         let reason = (suggestion?.quadrant == quadrant) ? suggestion?.reason : nil
         let due = hasDue ? dueDate : nil
         let reminder = hasReminder ? reminderDate : nil
+        let delegateeValue = quadrant == .q3 ? delegatee.trimmingCharacters(in: .whitespaces) : ""
+        let followUp = (quadrant == .q3 && hasFollowUp) ? followUpDate : nil
 
         do {
             if let existing {
@@ -201,6 +311,12 @@ struct TodoEditorSheet: View {
                 existing.dueDate = due
                 existing.reminderDate = reminder
                 existing.tags = tags
+                existing.recurrence = recurrence
+                existing.recurrenceInterval = recurrenceInterval
+                existing.recurrenceEndDate = (recurrence != .none && hasRecurrenceEnd) ? recurrenceEndDate : nil
+                existing.subtasks = subtasks
+                existing.delegatee = delegateeValue
+                existing.followUpDate = followUp
                 if suggestion != nil {
                     existing.llmReason = reason          // 새 제안과 일치하면 기록, 불일치면 nil
                 } else if quadrantChanged {
@@ -213,6 +329,13 @@ struct TodoEditorSheet: View {
                 let item = try store.add(title: title, quadrant: quadrant, note: note,
                                          dueDate: due, reminderDate: reminder,
                                          tags: tags, llmReason: reason)
+                item.recurrence = recurrence
+                item.recurrenceInterval = recurrenceInterval
+                item.recurrenceEndDate = (recurrence != .none && hasRecurrenceEnd) ? recurrenceEndDate : nil
+                item.subtasks = subtasks
+                item.delegatee = delegateeValue
+                item.followUpDate = followUp
+                try store.save()
                 syncNotification(for: item)
             }
             dismiss()
@@ -223,14 +346,23 @@ struct TodoEditorSheet: View {
 
     private func syncNotification(for item: TodoItem) {
         NotificationScheduler.cancel(id: item.id)
-        guard let reminder = item.reminderDate, !item.isDone else { return }
+        NotificationScheduler.cancelFollowUp(id: item.id)
         let id = item.id
         let itemTitle = item.title
         let reason = item.llmReason
+        let delegatee = item.delegatee
+        let reminder = item.isDone ? nil : item.reminderDate
+        let followUp = item.isDone ? nil : item.followUpDate
+        guard reminder != nil || followUp != nil else { return }
         Task {
             // 권한 요청이 끝난 뒤에 예약해야 최초 사용 시 첫 알림이 유실되지 않는다.
             await NotificationScheduler.requestAuthorizationIfNeeded()
-            NotificationScheduler.schedule(id: id, title: itemTitle, date: reminder, reason: reason)
+            if let reminder {
+                NotificationScheduler.schedule(id: id, title: itemTitle, date: reminder, reason: reason)
+            }
+            if let followUp {
+                NotificationScheduler.scheduleFollowUp(id: id, title: itemTitle, delegatee: delegatee, date: followUp)
+            }
         }
     }
 }

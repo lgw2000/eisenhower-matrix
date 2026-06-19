@@ -6,6 +6,7 @@ public enum DeepLink: Equatable, Sendable {
     case item(UUID)
     case inbox
     case review
+    case today
 
     public init?(url: URL) {
         guard url.scheme == "eisenhower" else { return nil }
@@ -21,6 +22,8 @@ public enum DeepLink: Equatable, Sendable {
             self = .inbox
         case "review":
             self = .review
+        case "today":
+            self = .today
         default:
             return nil
         }

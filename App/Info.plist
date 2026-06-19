@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>아이젠하워 매트릭스</string>
+	<string>D.Matrix</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -22,7 +22,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.gunwoo.eisenhower</string>
+			<string>com.example.eisenhower</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>eisenhower</string>
@@ -39,6 +39,9 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>로컬 네트워크의 Ollama 서버에 연결하기 위해 사용합니다.</string>
 	<key>UILaunchScreen</key>
-	<dict/>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
 </dict>
 </plist>
